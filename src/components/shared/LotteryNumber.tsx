@@ -180,7 +180,7 @@ export function LotteryNumber({
       onMouseEnter={replayOnHover ? () => triggerSpin(null) : undefined}
       className={`inline-flex items-center whitespace-nowrap tabular-nums ${className}`}
     >
-      <span className="visually-hidden">{value}</span>
+      <span className="sr-only">{value}</span>
       <span
         aria-hidden="true"
         className="inline-flex items-center"
@@ -207,11 +207,13 @@ export function LotteryNumber({
             rollState.prevDigits && rollState.prevDigits[tok.digitIndex] !== undefined
               ? rollState.prevDigits[tok.digitIndex]
               : offsetStart;
-          const reelDigits = buildReelDigits(
-            startDigit,
-            tok.digit,
-            Math.min(tok.digitIndex, 4) * 2
-          );
+          const reelDigits = isRolling
+            ? buildReelDigits(
+                startDigit,
+                tok.digit,
+                Math.min(tok.digitIndex, 4) * 2
+              )
+            : [tok.digit];
           const endEm = -((reelDigits.length - 1) * LINE_HEIGHT_EM);
           const durationMs = 780 + Math.min(tok.digitIndex, 5) * 90;
           const delayMs = Math.min(tok.digitIndex, 6) * 45;

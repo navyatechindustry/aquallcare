@@ -55,11 +55,11 @@ export function VerifiedMetricsBand({
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 py-2 overflow-visible">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 py-2 overflow-visible list-none">
           {metrics.map((metric, idx) => {
             const Icon = METRIC_ICONS[idx % METRIC_ICONS.length];
             return (
-              <div
+              <li
                 key={metric.label}
                 onMouseEnter={() => replayCard(idx)}
                 className="stat-card stat-card-shine group rounded-2xl border border-[#83D7EA]/30 bg-gradient-to-br from-white/[0.11] to-white/[0.04] p-5 sm:p-6 shadow-[0_6px_18px_-6px_rgba(11,37,69,0.35)]"
@@ -75,23 +75,23 @@ export function VerifiedMetricsBand({
                   ) : null}
                 </div>
 
-                <dd className="relative z-10 mt-4 text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-[#83D7EA]">
+                <p className="relative z-10 mt-4 text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-[#83D7EA]">
                   <LotteryNumber
                     value={metric.value}
                     replayKey={hoverKeys[idx] ?? 0}
                   />
-                </dd>
+                </p>
 
-                <dt className="relative z-10 mt-2 text-sm sm:text-base font-bold text-white">
+                <p className="relative z-10 mt-2 text-sm sm:text-base font-bold text-white">
                   {metric.label}
-                </dt>
+                </p>
                 <p className="relative z-10 mt-1 text-xs sm:text-sm text-[#F0EFE0]/90 leading-relaxed">
                   {metric.detail}
                 </p>
-              </div>
+              </li>
             );
           })}
-        </dl>
+        </ul>
 
         {showTrustPills ? (
           <ul className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#83D7EA]/20 text-xs sm:text-sm font-semibold text-[#F0EFE0]">

@@ -26,9 +26,9 @@ export function DesktopQuickReach() {
               <p className="text-xs font-semibold uppercase tracking-wider text-[#4688BD]">
                 60–90 Min Mumbai Dispatch
               </p>
-              <h3 className="text-sm font-bold text-[#304B8E] mt-0.5">
+              <p className="text-sm font-bold text-[#304B8E] mt-0.5">
                 Direct Technician Reach
-              </h3>
+              </p>
             </div>
             <button
               type="button"
@@ -70,7 +70,7 @@ export function DesktopQuickReach() {
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="desktop-quick-reach-panel"
+        aria-controls={open ? "desktop-quick-reach-panel" : undefined}
         onClick={() => setOpen((v) => !v)}
         className={`gap-2.5 rounded-full border border-[#83D7EA]/50 bg-[#304B8E] px-4 py-3 text-xs font-semibold text-white shadow-lg ${BTN_NAVY_CLASSES}`}
       >
