@@ -166,7 +166,7 @@ export const CORE_SERVICE_TRACKS = [
     title: "Genuine Serialized Filter Changes",
     description:
       "On-site replacement of polypropylene sediment stages, activated coconut-shell carbon blocks, and 80 GPD membranes featuring customer-scanned serial QR codes before installation.",
-    ctaLabel: "Book ₹1,499 Filter Service",
+    ctaLabel: "Book ₹3,499 Filter Service",
     serviceTitle: "Complete RO Sediment + Carbon + Membrane Filter Change",
   },
   {
@@ -174,7 +174,7 @@ export const CORE_SERVICE_TRACKS = [
     title: "Comprehensive Annual AMC Plans",
     description:
       "3 scheduled visits/year (1 visit every 4 months), monsoon pre-filter flushes, and unlimited zero-visitation-fee emergency callouts to hold drinking water TDS safely between 50–120 ppm.",
-    ctaLabel: "Explore ₹2,999/yr AMC",
+    ctaLabel: "Explore ₹4,999/yr AMC",
     serviceTitle: "Comprehensive Annual Maintenance Contract (AMC)",
   },
 ];

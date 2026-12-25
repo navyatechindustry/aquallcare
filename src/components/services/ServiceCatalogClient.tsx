@@ -142,7 +142,7 @@ export function ServiceCatalogClient({
       <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${GRID_LIFT_WRAPPER_CLASSES}`}>
         {sortedServices.map((svc) => {
           const waHref = buildServiceWhatsAppUrl({
-            serviceTitle: svc.title,
+            serviceTitle: `${svc.title} (${svc.priceDisplay})`,
             locality: defaultLocality,
           });
 

@@ -9,10 +9,9 @@ import { InlineBookingStrip } from "@/components/booking/InlineBookingStrip";
 import { CARD_LIFT_CLASSES, GRID_LIFT_WRAPPER_CLASSES } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title:
-    "Mumbai RO Service Areas | 12 Priority Dispatch Zones (60 Min Arrival) | Aqua All Care",
+  title: "Mumbai RO Service Areas & 12 Hubs | Aqua All Care",
   description:
-    "60-minute urgent RO technician dispatch in Dadar, Parel, Sion, Prabhadevi, Lower Parel, Wadala, Kurla, Antop Hill, Matunga, Bandra, Khar & Sewri plus all Mumbai wards.",
+    "60-min urgent RO repair in Dadar, Parel, Sion, Prabhadevi, Lower Parel, Wadala, Kurla, Antop Hill, Matunga, Bandra, Khar, Sewri & all Mumbai.",
   alternates: {
     canonical: "/areas",
   },

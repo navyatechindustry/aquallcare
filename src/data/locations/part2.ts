@@ -7,7 +7,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "60–75 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Kurla, Mumbai | 60–90 Min Visit | Aqua All Care",
+      "RO Repair & Service in Kurla, Mumbai | Aqua All Care",
     metaDescription:
       "Reliable RO water purifier repair in Kurla East & West (BKC Border, Phoenix Marketcity, Nehru Nagar, Kohinoor City). ₹299 checkup & QR-verified parts.",
     h1: "Certified RO Water Purifier Repair & Service in Kurla, Mumbai",
@@ -98,7 +98,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Harbour Line",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Antop Hill, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Antop Hill, Mumbai | Aqua All Care",
     metaDescription:
       "Fast doorstep RO repair in Antop Hill (CGS Colony Sectors 1–7, Wadala Truck Terminal Rd, Shaikh Misry Marg). ₹299 checkup, QR filters & TDS verification.",
     h1: "Certified RO Water Purifier Repair & Service in Antop Hill, Mumbai",
@@ -189,7 +189,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Matunga, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Matunga, Mumbai | Aqua All Care",
     metaDescription:
       "Trusted RO water purifier repair in Matunga East & West (Five Gardens, King's Circle, Matunga Road). ₹299 checkup, QR-verified filters & digital TDS test.",
     h1: "Certified RO Water Purifier Repair & Service in Matunga, Mumbai",
@@ -280,7 +280,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Western Suburbs",
     eta: "60–80 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Bandra, Mumbai | 60–90 Min Visit | Aqua All Care",
+      "RO Repair & Service in Bandra, Mumbai | Aqua All Care",
     metaDescription:
       "Same-day RO water purifier repair in Bandra West, Bandra East & BKC (Pali Hill, Carter Road, Hill Road). ₹299 checkup, QR parts & digital TDS calibration.",
     h1: "Certified RO Water Purifier Repair & Service in Bandra, Mumbai",
@@ -378,7 +378,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Western Suburbs",
     eta: "60–80 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Khar, Mumbai | 60–90 Min Visit | Aqua All Care",
+      "RO Repair & Service in Khar, Mumbai | Aqua All Care",
     metaDescription:
       "Doorstep RO water purifier repair in Khar West & East (14th–16th Road, Linking Road, Khar Danda). ₹299 inspection, QR-verified parts & digital TDS testing.",
     h1: "Certified RO Water Purifier Repair & Service in Khar, Mumbai",
@@ -469,7 +469,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     zone: "Harbour Line",
     eta: "50–65 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Sewri, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Sewri, Mumbai | Aqua All Care",
     metaDescription:
       "Doorstep RO water purifier repair in Sewri (Sewri Cross Rd, Reay Rd border, Atal Setu / MTHL approach, Zakaria Bunder). ₹299 checkup & QR-verified parts.",
     h1: "Certified RO Water Purifier Repair & Service in Sewri, Mumbai",

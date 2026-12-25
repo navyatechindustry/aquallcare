@@ -32,10 +32,8 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const title = `${product.shortName} (${product.priceDisplay}) | Aqua All Care Shop Mumbai`;
-  const description = `${product.shortDescription} Compatible with ${product.compatibility
-    .slice(0, 2)
-    .join(", ")}. Order online or via WhatsApp with optional ₹299 Mumbai technician fitting.`;
+  const title = product.seoTitle;
+  const description = product.seoDescription;
 
   return {
     title,

@@ -26,6 +26,8 @@ export interface Product {
   serializedQr: boolean;
   image: string;
   imageAlt: string;
+  seoTitle: string;
+  seoDescription: string;
   shortDescription: string;
   fullDescription: string;
   compatibility: string[];
@@ -60,6 +62,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/ro-membrane-80gpd.jpg",
     imageAlt:
       "Genuine 80 GPD High-TDS spiral-wound RO membrane cartridge with serialized QR verification label",
+    seoTitle: "80 GPD RO Membrane (₹1,999) | Aqua All Care Mumbai",
+    seoDescription:
+      "High-rejection QR-sealed 80 GPD TFC RO membrane for 150–2,000 ppm Mumbai borewell & BMC water. Compatible with Kent & Aquaguard. Optional ₹299 fit.",
     shortDescription:
       "High-rejection thin-film composite membrane engineered for 150–2,000 ppm Mumbai borewell, tanker, and mixed BMC water.",
     fullDescription:
@@ -99,6 +104,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/4-stage-filter-kit.jpg",
     imageAlt:
       "Complete 4-stage inline RO filter kit including sediment, pre-carbon, post-carbon, and UF cartridges",
+    seoTitle: "Complete 4-Stage RO Filter Kit (₹2,350) | Aqua All Care",
+    seoDescription:
+      "Factory-sealed 4-stage inline RO filter kit (Sediment, Pre-Carbon, Post-Carbon, UF) with elbows for Kent & Livpure. Optional ₹299 Mumbai fitting.",
     shortDescription:
       "Complete inline cartridge bundle (Sediment, Pre-Carbon, Post-Carbon, Hollow-Fiber UF) with push-fit elbows.",
     fullDescription:
@@ -138,6 +146,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/prefilter-housing-kit.jpg",
     imageAlt:
       "Universal 10-inch pre-filter housing bowl with two 5-micron polypropylene spun sediment cartridges and spanner wrench",
+    seoTitle: "10\" Pre-Filter Housing + Spun Kit (₹499) | Aqua All Care",
+    seoDescription:
+      "Heavy-duty 10-inch outer RO pre-filter bowl, wrench, bracket & two 5-micron spun filters for all domestic RO brands. Optional ₹299 Mumbai fitting.",
     shortDescription:
       "Heavy-duty 10-inch outer pre-filter bowl, mounting bracket, spanner wrench, and two 5-micron spun cartridges.",
     fullDescription:
@@ -176,6 +187,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/digital-tds-meter.jpg",
     imageAlt:
       "Minimalist handheld calibrated digital TDS water quality meter showing 048 ppm on LCD screen",
+    seoTitle: "Calibrated Digital TDS Meter (₹399) | Aqua All Care",
+    seoDescription:
+      "Handheld calibrated digital TDS & temperature tester (0–9,990 ppm) with ATC for checking RO purified drinking water purity across Mumbai homes.",
     shortDescription:
       "Factory-calibrated handheld digital TDS & temperature tester (0–9,990 ppm) so you can verify your RO output anytime.",
     fullDescription:
@@ -213,6 +227,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/booster-pump-100gpd.jpg",
     imageAlt:
       "Compact 100 GPD 24V DC high-pressure RO diaphragm booster pump with quick-connect ports",
+    seoTitle: "100 GPD RO Booster Pump (₹1,599) | Aqua All Care Mumbai",
+    seoDescription:
+      "Low-noise copper-winding 24V DC 100 GPD RO booster pump for low overhead-tank water pressure in Mumbai flats. Optional ₹299 technician fitting.",
     shortDescription:
       "Low-noise copper-winding 24V DC diaphragm booster pump built for low overhead-tank gravity pressure in Mumbai flats.",
     fullDescription:
@@ -251,6 +268,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/smps-adapter-24v.jpg",
     imageAlt:
       "Matte black 24V 2.5A RO SMPS power supply adapter with Indian 2-pin plug and DC lead",
+    seoTitle: "24V 2.5A RO SMPS Adapter (₹1,249) | Aqua All Care",
+    seoDescription:
+      "Surge-protected 24V DC 2.5A RO SMPS power adapter for Kent, Aquaguard, Pureit, Livpure & ZeroB purifiers. Optional ₹299 Mumbai technician fitting.",
     shortDescription:
       "Surge-protected 24V DC 2.5A power supply engineered to prevent pump stalling and controller resets.",
     fullDescription:
@@ -288,6 +308,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/solenoid-valve-24v.jpg",
     imageAlt:
       "Precision heavy-duty 24V DC RO solenoid valve with twin 1/4-inch push-fit connectors",
+    seoTitle: "24V DC RO Solenoid Valve (₹349) | Aqua All Care Mumbai",
+    seoDescription:
+      "Heavy-duty 24V DC normally-closed RO solenoid valve (SV) that stops drain-pipe water wastage when your tank is full. Optional ₹299 Mumbai fitting.",
     shortDescription:
       "Precision 24V normally-closed water shutoff valve that stops continuous drain-pipe wastage when your tank is full.",
     fullDescription:
@@ -325,6 +348,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/alkaline-mineral-cartridge.jpg",
     imageAlt:
       "Inline alkaline pH and mineral enhancer RO filter cartridge with quick-connect push-fit ends",
+    seoTitle: "Alkaline Mineral Cartridge (₹549) | Aqua All Care",
+    seoDescription:
+      "Post-membrane alkaline pH & mineral enhancer cartridge restoring calcium and magnesium for smooth taste (pH 7.5–8.5). Optional ₹299 Mumbai fit.",
     shortDescription:
       "Restores essential calcium & magnesium minerals and balances RO water pH between 7.5 and 8.5 for smoother taste.",
     fullDescription:
@@ -361,6 +387,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/ro-pipe-fittings-kit.jpg",
     imageAlt:
       "5-meter coiled food-grade white 1/4-inch RO tubing roll with quick-connect push-fit elbow and tee fittings",
+    seoTitle: "5m Food-Grade RO Pipe Kit (₹249) | Aqua All Care Mumbai",
+    seoDescription:
+      "Food-grade 1/4-inch 5-meter RO pipe roll with 6 push-fit elbows, tees & locking clips for leak-free Mumbai installations. Optional ₹299 fitting.",
     shortDescription:
       "NSF-grade flexible 1/4-inch LLDPE tubing (5m) plus 6 quick-connect push-fit elbows, tees, and locking clips.",
     fullDescription:
@@ -397,6 +426,9 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/amc-annual-plan.jpg",
     imageAlt:
       "Aqua All Care Services Annual Comprehensive AMC Plan package with filter kit and technical audit card",
+    seoTitle: "Annual Comprehensive RO AMC (₹4,999) | Aqua All Care",
+    seoDescription:
+      "12-month Mumbai RO AMC covering 3 scheduled visits/year (1 every 4 months), all serialized filter & membrane changes & unlimited breakdown calls.",
     shortDescription:
       "Complete 12-month Mumbai protection: 3 scheduled visits/year (1 visit every 4 months), all serialized filter/membrane replacements, and unlimited callouts.",
     fullDescription:

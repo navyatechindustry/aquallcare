@@ -36,7 +36,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
   {
     slug: "kent-ro-service-mumbai",
     brandName: "Kent",
-    title: "Kent RO Service & Repair in Mumbai | 60–90 Min Technician | Aqua All Care",
+    title: "Kent RO Service & Repair in Mumbai | Aqua All Care",
     metaDescription:
       "Independent Kent RO water purifier repair, filter change, UV lamp & booster pump service in Mumbai. ₹299 inspection, QR-verified parts, 60–90 min arrival.",
     h1: "Kent RO Water Purifier Repair & Service in Mumbai",
@@ -102,7 +102,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
   {
     slug: "aquaguard-ro-repair-mumbai",
     brandName: "Aquaguard",
-    title: "Aquaguard RO Repair & Filter Service Mumbai | 60–90 Min | Aqua All Care",
+    title: "Aquaguard RO Repair & Service Mumbai | Aqua All Care",
     metaDescription:
       "Independent Aquaguard RO, UV & Copper/Active RO water purifier repair in Mumbai. ₹299 diagnostics, genuine QR-verified filters & doorstep service.",
     h1: "Aquaguard RO & UV Water Purifier Repair in Mumbai",
@@ -168,7 +168,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
   {
     slug: "pureit-ro-service-mumbai",
     brandName: "Pureit",
-    title: "Pureit RO Service & Repair in Mumbai | Doorstep Visit | Aqua All Care",
+    title: "Pureit RO Service & Repair Mumbai | Aqua All Care",
     metaDescription:
       "Independent Pureit Ultima, Marvella, Copper+ & Eco Water Saver RO service in Mumbai. ₹299 checkup, genuine spare parts & 60–90 min technician dispatch.",
     h1: "Pureit RO Water Purifier Service & Repair in Mumbai",
@@ -228,7 +228,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
   {
     slug: "livpure-ro-repair-mumbai",
     brandName: "Livpure",
-    title: "Livpure RO Repair & Maintenance in Mumbai | 60–90 Min | Aqua All Care",
+    title: "Livpure RO Repair & Service Mumbai | Aqua All Care",
     metaDescription:
       "Independent Livpure Pep Pro, Glo, Touch & Envy RO repair in Mumbai. ₹299 diagnostics, QR-verified membranes, pump replacement & ₹4,999 AMC plans.",
     h1: "Livpure RO Water Purifier Repair & Service in Mumbai",

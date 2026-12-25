@@ -11,8 +11,7 @@ import { InlineBookingStrip } from "@/components/booking/InlineBookingStrip";
 import { CARD_LIFT_CLASSES, GRID_LIFT_WRAPPER_CLASSES } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title:
-    "Multi-Brand RO Water Purifier Repair Mumbai | Kent, Aquaguard, Pureit, Livpure | Aqua All Care",
+  title: "Multi-Brand RO Repair Mumbai | Aqua All Care Services",
   description:
     "Independent multi-brand RO repair across Mumbai for Kent, Aquaguard, Pureit, Livpure, AO Smith, Blue Star, Faber, ZeroB & 25–50 LPH commercial plants.",
   alternates: {

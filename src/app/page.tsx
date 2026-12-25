@@ -34,10 +34,9 @@ import { SymptomCostTable } from "@/components/shared/SymptomCostTable";
 import { VerifiedMetricsBand } from "@/components/shared/VerifiedMetricsBand";
 
 export const metadata: Metadata = {
-  title:
-    "RO Water Purifier Repair & Service in Mumbai | 60–90 Min Visit | Aqua All Care",
+  title: "RO Water Purifier Repair & Service Mumbai | Aqua All Care",
   description:
-    "Certified multi-brand RO repair & genuine filter service in Mumbai. 60–90 min technician dispatch, ₹299 checkup, digital TDS calibration & serialized QR parts. Call +91 9967368098.",
+    "Multi-brand RO repair & genuine QR filter service in Mumbai. 60–90 min doorstep visit, ₹299 checkup & digital TDS test. Call +91 9967368098.",
   alternates: {
     canonical: "/",
   },

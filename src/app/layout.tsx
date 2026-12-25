@@ -34,12 +34,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.domain),
   title: {
-    default:
-      "Aqua All Care Services | Certified RO Water Purifier Repair & Service in Mumbai",
+    default: "RO Water Purifier Repair & Service Mumbai | Aqua All Care",
     template: "%s",
   },
   description:
-    "Independent multi-brand RO water purifier repair, ₹299 doorstep checkup, digital TDS testing, and serialized QR spare parts in Mumbai. 60–90 min technician dispatch.",
+    "Multi-brand RO repair & genuine QR filter service in Mumbai. 60–90 min doorstep visit, ₹299 checkup & digital TDS test. Call +91 9967368098.",
   openGraph: {
     type: "website",
     locale: "en_IN",

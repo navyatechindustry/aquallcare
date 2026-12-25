@@ -205,7 +205,7 @@ export function buildPersonSchema() {
     jobTitle: BUSINESS.leadership.role,
     worksFor: {
       "@type": "HomeAndConstructionBusiness",
-      "@id": `${SITE_URL}/#business`,
+      "@id": `${SITE_URL}/#organization`,
       name: BUSINESS.name,
       url: SITE_URL,
     },
@@ -285,7 +285,7 @@ export function buildReviewedWebPageSchema({
       "@id": `${SITE_URL}/#vikram-salvi`,
     },
     about: {
-      "@id": `${SITE_URL}/#business`,
+      "@id": `${SITE_URL}/#organization`,
     },
   };
 }

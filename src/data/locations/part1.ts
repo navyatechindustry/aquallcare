@@ -7,9 +7,9 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Dadar, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Dadar, Mumbai | Aqua All Care",
     metaDescription:
-      "Same-day RO water purifier repair in Dadar East & West (Shivaji Park, Dadar TT, Hindu Colony). ₹299 inspection, QR-verified parts & digital TDS check. Call +91 9967368098.",
+      "Same-day RO water purifier repair in Dadar East & West (Shivaji Park, Dadar TT, Hindu Colony). ₹299 checkup, QR parts & TDS check. +91 9967368098.",
     h1: "Certified RO Water Purifier Repair & Service in Dadar, Mumbai",
     subZones: [
       "Dadar West (Shivaji Park)",
@@ -105,9 +105,9 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Parel, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Parel, Mumbai | Aqua All Care",
     metaDescription:
-      "Doorstep RO water purifier service in Parel, Lalbaug, Parel Village & KEM Hospital belt. Genuine QR parts, digital TDS test & ₹299 checkup. Call +91 9967368098.",
+      "Doorstep RO water purifier service in Parel, Lalbaug, Parel Village & KEM Hospital belt. Genuine QR parts, digital TDS test & ₹299 checkup today.",
     h1: "Certified RO Water Purifier Repair & Service in Parel, Mumbai",
     subZones: [
       "Parel Village",
@@ -203,7 +203,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Sion, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Sion, Mumbai | Aqua All Care",
     metaDescription:
       "Fast RO water purifier repair in Sion East & West (Sion Circle, GTB Nagar, Chunabhatti border). ₹299 diagnostics, QR-verified filters & digital TDS test.",
     h1: "Certified RO Water Purifier Repair & Service in Sion, Mumbai",
@@ -294,9 +294,9 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "50–65 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Prabhadevi, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Prabhadevi, Mumbai | Aqua All Care",
     metaDescription:
-      "Expert RO water purifier repair in Prabhadevi (Siddhivinayak area, Century Bazaar, Worli Sea-Face border). ₹299 checkup, serialized QR filters & digital TDS test.",
+      "Expert RO water purifier repair in Prabhadevi (Siddhivinayak, Century Bazaar & Worli Sea-Face border). ₹299 checkup, QR filters & digital TDS test.",
     h1: "Certified RO Water Purifier Repair & Service in Prabhadevi, Mumbai",
     subZones: [
       "Siddhivinayak Temple Belt",
@@ -392,7 +392,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Central Mumbai",
     eta: "50–65 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Lower Parel, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Lower Parel, Mumbai | Aqua All Care",
     metaDescription:
       "Fast residential & commercial 25–50 LPH RO repair in Lower Parel (Kamala Mills, Phoenix Palladium, Senapati Bapat Marg). ₹299 checkup & QR-verified parts.",
     h1: "Certified RO Water Purifier Repair & Service in Lower Parel, Mumbai",
@@ -483,9 +483,9 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     zone: "Harbour Line",
     eta: "45–60 min",
     seoTitle:
-      "RO Repair & Water Purifier Service in Wadala, Mumbai | 60-Min Visit | Aqua All Care",
+      "RO Repair & Service in Wadala, Mumbai | Aqua All Care",
     metaDescription:
-      "Same-day RO water purifier repair in Wadala East & West (New Cuffe Parade, Bhakti Park, IMAX, Five Gardens border). ₹299 visit, QR parts & digital TDS test.",
+      "Same-day RO repair in Wadala East & West (New Cuffe Parade, Bhakti Park, IMAX & Five Gardens border). ₹299 visit, QR parts & digital TDS test today.",
     h1: "Certified RO Water Purifier Repair & Service in Wadala, Mumbai",
     subZones: [
       "New Cuffe Parade (Wadala East)",

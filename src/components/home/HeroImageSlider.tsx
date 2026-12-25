@@ -206,7 +206,7 @@ export function HeroImageSlider() {
               >
                 <Image
                   src={slide.src}
-                  alt={isClone ? "" : slide.alt}
+                  alt={slide.alt}
                   fill
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "low"}

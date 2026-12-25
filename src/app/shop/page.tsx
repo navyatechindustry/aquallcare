@@ -8,10 +8,9 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ShopCatalogClient } from "@/components/shop/ShopCatalogClient";
 
 export const metadata: Metadata = {
-  title:
-    "Genuine RO Spare Parts & Filter Shop Mumbai | Serialized QR | Aqua All Care",
+  title: "Genuine RO Spare Parts Shop Mumbai | Aqua All Care",
   description:
-    "Buy factory-sealed 80 GPD RO membranes, 4-stage filter kits, pre-filter housings, 100 GPD booster pumps, SMPS adapters & digital TDS meters in Mumbai. Optional ₹299 doorstep fitting.",
+    "Buy QR-verified 80 GPD RO membranes, 4-stage filter kits, pre-filter housings, booster pumps, SMPS & TDS meters in Mumbai. Optional ₹299 fit.",
   alternates: {
     canonical: "/shop",
   },

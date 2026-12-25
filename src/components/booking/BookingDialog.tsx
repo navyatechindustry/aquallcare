@@ -24,15 +24,21 @@ function BookingFormBody({ prefill }: { prefill: BookingPrefill }) {
 
   const handleWhatsAppSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const selectedService = BOOKABLE_SERVICES.find(
+      (svc) => svc.title === serviceTitle
+    );
+    const serviceWithPrice = selectedService
+      ? `${selectedService.title} (${selectedService.priceDisplay})`
+      : serviceTitle;
     trackServiceBookingSubmit({
-      service: serviceTitle,
+      service: serviceWithPrice,
       locality,
     });
     const url = buildServiceWhatsAppUrl({
       customerName: customerName.trim(),
       locality,
       brandOrIssue: brandOrIssue.trim(),
-      serviceTitle,
+      serviceTitle: serviceWithPrice,
     });
     window.open(url, "_blank", "noopener,noreferrer");
   };

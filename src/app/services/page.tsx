@@ -22,10 +22,9 @@ import { SymptomCostTable } from "@/components/shared/SymptomCostTable";
 import { ExpertReviewBadge } from "@/components/shared/ExpertReviewBadge";
 
 export const metadata: Metadata = {
-  title:
-    "Mumbai RO Service Packages & Rate Card | ₹299 Checkup | Aqua All Care",
+  title: "Mumbai RO Repair & Service Rate Card | Aqua All Care",
   description:
-    "Book certified Mumbai RO repair, pre-filter flush (₹399), RO installation (₹499), complete filter change (₹3,499), or ₹4,999/yr AMC. Filter & sort transparent rates.",
+    "Book Mumbai RO repair (₹299 checkup), pre-filter flush (₹399), install (₹499), complete filter change (₹3,499), or ₹4,999/yr AMC today.",
   alternates: {
     canonical: "/services",
   },

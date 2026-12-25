@@ -17,10 +17,9 @@ import { LiveDispatchBadge } from "@/components/shared/LiveDispatchBadge";
 import { CARD_LIFT_CLASSES, GRID_LIFT_WRAPPER_CLASSES } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title:
-    "Contact & Urgent 60-Min RO Technician Dispatch Mumbai | Aqua All Care",
+  title: "Contact RO Technician Dispatch Mumbai | Aqua All Care",
   description:
-    "Call +91 9967368098 or WhatsApp Aqua All Care Services for 60–90 min doorstep RO water purifier repair across Dadar, Parel, Sion, Bandra, Khar & all Mumbai wards.",
+    "Call +91 9967368098 or WhatsApp Aqua All Care for 60–90 min RO repair across Dadar, Parel, Sion, Bandra, Khar & all Mumbai wards. Open 7 days.",
   alternates: {
     canonical: "/contact",
   },

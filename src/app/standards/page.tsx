@@ -20,10 +20,9 @@ import { VerifiedMetricsBand } from "@/components/shared/VerifiedMetricsBand";
 import { CARD_LIFT_CLASSES, GRID_LIFT_WRAPPER_CLASSES } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title:
-    "Digital TDS Standard & Anti-Counterfeit QR Protocol | Aqua All Care Mumbai",
+  title: "Digital TDS & QR Filter Standards | Aqua All Care Mumbai",
   description:
-    "How Aqua All Care Services protects Mumbai households against duplicate filters using customer-scanned QR codes, handheld TDS testing, and ward-level rapid dispatch.",
+    "Learn how Aqua All Care verifies Mumbai water purity using calibrated digital TDS meters, scanned QR filter seals & ward-level rapid dispatch.",
   alternates: {
     canonical: "/standards",
   },
