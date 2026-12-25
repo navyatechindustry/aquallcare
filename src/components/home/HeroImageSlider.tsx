@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface HeroSlide {
   src: string;
@@ -64,92 +58,32 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   },
 ] as const;
 
-const SLIDE_INTERVAL_MS = 3500;
-const TRANSITION_MS = 700;
-
-interface SlideTransition {
-  from: number;
-  to: number;
-  dir: 1 | -1;
-  sliding: boolean;
-}
-
-function subscribeReducedMotion(listener: () => void) {
-  if (typeof window === "undefined") return () => {};
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", listener);
-  return () => mq.removeEventListener("change", listener);
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
+// Append clone of slide 0 for seamless right-to-left infinite wrap-around
+const TRACK_SLIDES = [...HERO_SLIDES, HERO_SLIDES[0]] as const;
+const TOTAL_REAL_SLIDES = HERO_SLIDES.length;
+const SLIDE_INTERVAL_MS = 2000;
+const TRANSITION_DURATION_MS = 550;
 
 export function HeroImageSlider() {
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
-
-  const [current, setCurrent] = useState(0);
-  const [transition, setTransition] = useState<SlideTransition | null>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [interactionNonce, setInteractionNonce] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [isTouching, setIsTouching] = useState(false);
+  const [intervalResetNonce, setIntervalResetNonce] = useState(0);
   const [userAnnouncement, setUserAnnouncement] = useState("");
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const displayIndex = transition ? transition.to : current;
-  const activeSlide = HERO_SLIDES[displayIndex];
-  const nextUpcomingIndex = (displayIndex + 1) % HERO_SLIDES.length;
+  const activeDotIndex = index % TOTAL_REAL_SLIDES;
+  const activeSlide = HERO_SLIDES[activeDotIndex];
 
-  const navigateTo = useCallback(
-    (targetIdx: number, dir: 1 | -1 = 1, announce = false) => {
-      const len = HERO_SLIDES.length;
-      const normalized = ((targetIdx % len) + len) % len;
-      const fromIndex = transition ? transition.to : current;
-
-      if (normalized === fromIndex) return;
-
-      if (announce) {
-        setUserAnnouncement(
-          `Slide ${normalized + 1} of ${len}: ${HERO_SLIDES[normalized].caption}`
-        );
-      }
-      setInteractionNonce((n) => n + 1);
-
-      if (prefersReducedMotion) {
-        setTransition(null);
-        setCurrent(normalized);
-        return;
-      }
-
-      setTransition({
-        from: fromIndex,
-        to: normalized,
-        dir,
-        sliding: false,
-      });
-    },
-    [current, prefersReducedMotion, transition]
-  );
-
-  // Trigger two animation frames so the incoming offscreen transform commits before animating.
+  // Re-enable CSS transition one frame after snapping from cloned slide 9 -> real slide 0
   useEffect(() => {
-    if (!transition || transition.sliding) return;
+    if (isAnimating) return;
 
     let innerRaf = 0;
     const outerRaf = window.requestAnimationFrame(() => {
       innerRaf = window.requestAnimationFrame(() => {
-        setTransition((prev) =>
-          prev && !prev.sliding ? { ...prev, sliding: true } : prev
-        );
+        setIsAnimating(true);
       });
     });
 
@@ -157,39 +91,56 @@ export function HeroImageSlider() {
       window.cancelAnimationFrame(outerRaf);
       if (innerRaf) window.cancelAnimationFrame(innerRaf);
     };
-  }, [transition]);
+  }, [isAnimating]);
 
-  // Complete slide transition smoothly and clear exiting slide state cleanly.
+  // Fail-safe timer reset when reaching cloned first slide at end of track
   useEffect(() => {
-    if (!transition || !transition.sliding) return;
+    if (index !== TOTAL_REAL_SLIDES) return;
 
-    const timer = window.setTimeout(() => {
-      setCurrent(transition.to);
-      setTransition(null);
-    }, TRANSITION_MS + 30);
+    const resetTimer = window.setTimeout(() => {
+      setIsAnimating(false);
+      setIndex(0);
+    }, TRANSITION_DURATION_MS + 15);
 
-    return () => window.clearTimeout(timer);
-  }, [transition]);
+    return () => window.clearTimeout(resetTimer);
+  }, [index]);
 
-  // Auto-advance every 3.5s from right to left unless paused on hover or reduced motion.
+  // Continuous 2-second right-to-left auto-play timer (pauses only during active mobile touch drag)
   useEffect(() => {
-    if (prefersReducedMotion || isHovered) return;
+    if (isTouching) return;
 
-    const interval = window.setInterval(() => {
-      if (document.hidden) return;
-      navigateTo(displayIndex + 1, 1, false);
+    const timer = window.setInterval(() => {
+      setIsAnimating(true);
+      setIndex((prev) => (prev >= TOTAL_REAL_SLIDES ? 1 : prev + 1));
     }, SLIDE_INTERVAL_MS);
 
-    return () => window.clearInterval(interval);
-  }, [displayIndex, interactionNonce, isHovered, navigateTo, prefersReducedMotion]);
+    return () => window.clearInterval(timer);
+  }, [isTouching, intervalResetNonce]);
+
+  const jumpToSlide = useCallback((targetIdx: number, announce = true) => {
+    const normalized =
+      ((targetIdx % TOTAL_REAL_SLIDES) + TOTAL_REAL_SLIDES) % TOTAL_REAL_SLIDES;
+
+    setIsAnimating(true);
+    setIndex(normalized);
+    setIntervalResetNonce((n) => n + 1);
+
+    if (announce) {
+      setUserAnnouncement(
+        `Slide ${normalized + 1} of ${TOTAL_REAL_SLIDES}: ${HERO_SLIDES[normalized].caption}`
+      );
+    }
+  }, []);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     const touch = e.touches[0];
     if (!touch) return;
+    setIsTouching(true);
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsTouching(false);
     const start = touchStartRef.current;
     touchStartRef.current = null;
     const touch = e.changedTouches[0];
@@ -198,14 +149,22 @@ export function HeroImageSlider() {
     const deltaX = touch.clientX - start.x;
     const deltaY = touch.clientY - start.y;
 
-    // Require clear horizontal intent so vertical scrolling stays untouched.
     if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
       if (deltaX < 0) {
-        navigateTo(displayIndex + 1, 1, true);
+        // Swipe left: advance seamlessly right-to-left (uses clone when on last slide)
+        setIsAnimating(true);
+        setIndex((prev) => (prev >= TOTAL_REAL_SLIDES ? 1 : prev + 1));
+        setIntervalResetNonce((n) => n + 1);
       } else {
-        navigateTo(displayIndex - 1, -1, true);
+        // Swipe right: move to previous real slide
+        jumpToSlide(activeDotIndex - 1, true);
       }
     }
+  };
+
+  const handleTouchCancel = () => {
+    setIsTouching(false);
+    touchStartRef.current = null;
   };
 
   return (
@@ -213,84 +172,53 @@ export function HeroImageSlider() {
       role="region"
       aria-roledescription="carousel"
       aria-label="Aqua All Care Mumbai RO field service gallery"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       className="overflow-hidden rounded-xl border border-[#DCDAC8] bg-white"
     >
       <div
         className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0EFE0]/50 touch-pan-y select-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
       >
-        {HERO_SLIDES.map((slide, idx) => {
-          const isIncoming = transition?.to === idx;
-          const isExiting = transition?.from === idx;
-          const isResting = !transition && current === idx;
-          const isVisible = isIncoming || isExiting || isResting;
+        <div
+          className="flex w-full h-full will-change-transform"
+          style={{
+            transform: `translateX(-${index * 100}%)`,
+            transition: isAnimating
+              ? "transform 550ms cubic-bezier(0.22, 1, 0.36, 1)"
+              : "none",
+          }}
+        >
+          {TRACK_SLIDES.map((slide, idx) => {
+            const isClone = idx === TOTAL_REAL_SLIDES;
+            const isActiveReal = !isClone && idx === activeDotIndex;
 
-          let translateX = "100%";
-          let withTransition = false;
-          let zClass = "z-0";
-
-          if (transition) {
-            if (isIncoming) {
-              zClass = "z-20";
-              if (transition.sliding) {
-                translateX = "0%";
-                withTransition = true;
-              } else {
-                translateX = transition.dir === 1 ? "100%" : "-100%";
-                withTransition = false;
-              }
-            } else if (isExiting) {
-              zClass = "z-10";
-              if (transition.sliding) {
-                translateX = transition.dir === 1 ? "-100%" : "100%";
-                withTransition = true;
-              } else {
-                translateX = "0%";
-                withTransition = false;
-              }
-            }
-          } else if (isResting) {
-            zClass = "z-10";
-            translateX = "0%";
-          }
-
-          return (
-            <div
-              key={slide.src}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${idx + 1} of ${HERO_SLIDES.length}`}
-              aria-hidden={!isVisible}
-              className={`absolute inset-0 will-change-transform ${zClass} ${
-                withTransition
-                  ? "transition-transform duration-700 ease-in-out"
-                  : ""
-              } ${isVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-              style={{ transform: `translate3d(${translateX}, 0, 0)` }}
-            >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={idx === 0}
-                fetchPriority={idx === 0 ? "high" : "low"}
-                loading={
-                  idx === 0
-                    ? undefined
-                    : idx === displayIndex || idx === nextUpcomingIndex
-                      ? "eager"
-                      : "lazy"
+            return (
+              <div
+                key={isClone ? "clone-slide-0" : slide.src}
+                role={isClone ? undefined : "group"}
+                aria-roledescription={isClone ? undefined : "slide"}
+                aria-label={
+                  isClone ? undefined : `${idx + 1} of ${TOTAL_REAL_SLIDES}`
                 }
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-full w-full object-cover object-center"
-                draggable={false}
-              />
-            </div>
-          );
-        })}
+                aria-hidden={isClone ? true : !isActiveReal}
+                className="shrink-0 w-full h-full relative"
+              >
+                <Image
+                  src={slide.src}
+                  alt={isClone ? "" : slide.alt}
+                  fill
+                  priority={idx === 0}
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  loading={idx === 0 ? undefined : "eager"}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full object-cover object-top"
+                  draggable={false}
+                />
+              </div>
+            );
+          })}
+        </div>
 
         {/* Subtle Progress Pill Dots Overlay */}
         <nav
@@ -298,16 +226,15 @@ export function HeroImageSlider() {
           className="absolute bottom-3 left-1/2 z-30 -translate-x-1/2 flex items-center gap-0.5 rounded-full bg-[#0B2545]/45 px-2 py-0.5 backdrop-blur-xs"
         >
           {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === displayIndex;
-            const dir: 1 | -1 = idx >= displayIndex ? 1 : -1;
+            const isActive = idx === activeDotIndex;
 
             return (
               <button
                 key={slide.src}
                 type="button"
                 aria-current={isActive ? "true" : undefined}
-                aria-label={`Slide ${idx + 1} of ${HERO_SLIDES.length}: ${slide.caption}`}
-                onClick={() => navigateTo(idx, dir, true)}
+                aria-label={`Slide ${idx + 1} of ${TOTAL_REAL_SLIDES}: ${slide.caption}`}
+                onClick={() => jumpToSlide(idx, true)}
                 className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#83D7EA]"
               >
                 <span
@@ -324,7 +251,7 @@ export function HeroImageSlider() {
         </nav>
       </div>
 
-      {/* Live region announces only user-initiated slide jumps */}
+      {/* Live region announces only manual slide selections */}
       <p className="sr-only" role="status" aria-live="polite">
         {userAnnouncement}
       </p>
