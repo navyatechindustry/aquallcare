@@ -46,13 +46,15 @@ export function LiveDispatchBadge({
   if (isActive === true) {
     return (
       <div
-        className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#16A34A]/35 bg-white px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
+        className={`inline-flex min-h-[40px] sm:min-h-[36px] max-w-full items-center gap-2 rounded-full border border-[#16A34A]/35 bg-white px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
       >
         <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
           <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
         </span>
-        <span>Technicians Active Now • 60–90 Min Mumbai Dispatch</span>
+        <span className="truncate sm:overflow-visible sm:whitespace-normal">
+          Technicians Active Now • 60–90 Min Mumbai Dispatch
+        </span>
       </div>
     );
   }
@@ -60,7 +62,7 @@ export function LiveDispatchBadge({
   if (isActive === false) {
     return (
       <div
-        className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#83D7EA] bg-white px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
+        className={`inline-flex min-h-[40px] sm:min-h-[36px] max-w-full items-center gap-2 rounded-full border border-[#83D7EA] bg-white px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
       >
         <span
           className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500 ring-2 ring-[#83D7EA]/50"
@@ -75,7 +77,7 @@ export function LiveDispatchBadge({
 
   return (
     <div
-      className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#83D7EA] bg-white px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
+      className={`inline-flex min-h-[40px] sm:min-h-[36px] max-w-full items-center gap-2 rounded-full border border-[#83D7EA] bg-white px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-[#304B8E] ${className}`}
     >
       <span
         className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#16A34A]"

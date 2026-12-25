@@ -10,7 +10,7 @@ import { DEFAULT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#DCDAC8] bg-[#304B8E] text-[#F0EFE0] pt-14 pb-24 md:pb-12">
+    <footer className="border-t border-[#DCDAC8] bg-[#304B8E] text-[#F0EFE0] pt-14 pb-24 md:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#83D7EA]/25">
           <div className="lg:col-span-4 space-y-4">
@@ -29,13 +29,13 @@ export function Footer() {
               parts across Mumbai.
             </p>
 
-            <ul className="space-y-2.5 text-sm text-[#F0EFE0]">
+            <ul className="space-y-2 text-sm text-[#F0EFE0]">
               <li className="flex flex-wrap items-center gap-2.5">
                 <Phone className="h-4 w-4 text-[#83D7EA] shrink-0" aria-hidden="true" />
                 <a
                   href={`tel:${BUSINESS.phoneE164}`}
                   onClick={() => trackCallClick("footer")}
-                  className="font-semibold text-white hover:text-[#83D7EA]"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-[#83D7EA] md:min-h-0"
                 >
                   {BUSINESS.phoneDisplay}
                 </a>
@@ -44,7 +44,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick("footer")}
-                  className={`gap-1 rounded-md bg-[#16A34A] px-2.5 py-1 text-xs font-semibold text-white ${BTN_WHATSAPP_CLASSES}`}
+                  className={`min-h-[44px] md:min-h-0 gap-1 rounded-md bg-[#16A34A] px-3 py-1.5 md:px-2.5 md:py-1 text-xs font-semibold text-white ${BTN_WHATSAPP_CLASSES}`}
                 >
                   <MessageCircle className="h-3 w-3" aria-hidden="true" />
                   <span>WhatsApp</span>
@@ -54,7 +54,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-[#83D7EA] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${BUSINESS.email}`}
-                  className="text-[#F0EFE0]/90 hover:text-[#83D7EA]"
+                  className="inline-flex min-h-[44px] items-center text-[#F0EFE0]/90 hover:text-[#83D7EA] md:min-h-0"
                 >
                   {BUSINESS.email}
                 </a>
@@ -74,34 +74,34 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#83D7EA]">
               Navigation
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F0EFE0]/90">
+            <ul className="mt-3 md:mt-4 space-y-1 md:space-y-2.5 text-sm text-[#F0EFE0]/90">
               <li>
-                <Link href="/" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/services" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   Bookable Services &amp; Rates
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/shop" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   Genuine Spare Parts Shop
                 </Link>
               </li>
               <li>
-                <Link href="/standards" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/standards" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   TDS &amp; QR Standards
                 </Link>
               </li>
               <li>
-                <Link href="/areas" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/areas" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   Mumbai Dispatch Zones
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/contact" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   Urgent Dispatch &amp; Contact
                 </Link>
               </li>
@@ -112,12 +112,12 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#83D7EA]">
               12 Priority Mumbai Dispatch Localities
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#F0EFE0]/90">
+            <ul className="mt-3 md:mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2 text-sm text-[#F0EFE0]/90">
               {PRIORITY_LOCALITIES.map((loc) => (
                 <li key={loc.slug}>
                   <Link
                     href={`/${loc.slug}`}
-                    className="hover:text-[#83D7EA] hover:underline underline-offset-4 transition-colors"
+                    className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 transition-colors md:min-h-0"
                   >
                     RO Repair {loc.name}
                   </Link>
@@ -130,19 +130,19 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#83D7EA]">
               Brand Support
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F0EFE0]/90">
+            <ul className="mt-3 md:mt-4 space-y-1 md:space-y-2.5 text-sm text-[#F0EFE0]/90">
               {BRAND_PROFILES.map((brand) => (
                 <li key={brand.slug}>
                   <Link
                     href={`/brands/${brand.slug}`}
-                    className="hover:text-[#83D7EA] hover:underline underline-offset-4"
+                    className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0"
                   >
                     {brand.brandName} RO Service
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/brands" className="hover:text-[#83D7EA] hover:underline underline-offset-4">
+                <Link href="/brands" className="inline-flex min-h-[44px] items-center hover:text-[#83D7EA] hover:underline underline-offset-4 md:min-h-0">
                   All Brands &amp; Commercial
                 </Link>
               </li>

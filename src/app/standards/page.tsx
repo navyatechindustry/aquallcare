@@ -123,13 +123,19 @@ export default function StandardsPage() {
       {/* Verified Metrics Dark Band */}
       <VerifiedMetricsBand />
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#304B8E] text-[#F0EFE0]">
+      <section
+        id="tds-protocol"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#304B8E] text-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <TdsProtocolBlock compact variant="dark" />
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="qr-verification"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
             <span className="inline-block rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -200,7 +206,10 @@ export default function StandardsPage() {
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="areas"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-8">
             <span className="inline-block rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -247,13 +256,19 @@ export default function StandardsPage() {
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="water-guide"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MumbaiWaterGuide />
         </div>
       </section>
 
-      <section className="py-14 bg-white">
+      <section
+        id="booking"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <InlineBookingStrip />
         </div>

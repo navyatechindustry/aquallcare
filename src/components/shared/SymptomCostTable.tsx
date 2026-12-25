@@ -39,61 +39,70 @@ export function SymptomCostTable({
         </div>
       </div>
 
-      <div
-        tabIndex={0}
-        role="region"
-        aria-labelledby={headingId}
-        className="rounded-xl border border-[#DCDAC8] bg-white overflow-x-auto focus-visible:outline-2 focus-visible:outline-[#4688BD]"
-      >
-        <table className="w-full min-w-[740px] text-left text-sm">
-          <caption className="sr-only">
-            Mumbai RO water purifier common problems, root causes, transparent
-            repair costs in INR, fix duration, and recommended technician action
-          </caption>
-          <thead className="bg-[#F0EFE0]/70 border-b border-[#DCDAC8] text-xs font-bold uppercase tracking-wider text-[#304B8E]">
-            <tr>
-              <th scope="col" className="px-4 py-3.5">
-                Common RO Problem
-              </th>
-              <th scope="col" className="px-4 py-3.5">
-                Root Cause
-              </th>
-              <th scope="col" className="px-4 py-3.5 whitespace-nowrap">
-                Transparent Mumbai Cost (₹)
-              </th>
-              <th scope="col" className="px-4 py-3.5 whitespace-nowrap">
-                Fix Time
-              </th>
-              <th scope="col" className="px-4 py-3.5">
-                Recommended Action
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#DCDAC8]">
-            {rows.map((row) => (
-              <tr
-                key={row.id}
-                className="align-top transition-colors hover:bg-[#F0EFE0]/35"
-              >
-                <th scope="row" className="px-4 py-4 font-bold text-[#304B8E]">
-                  {row.problemTitle}
-                </th>
-                <td className="px-4 py-4 text-xs sm:text-sm text-[#1E293B] leading-relaxed">
-                  {row.likelyCause}
-                </td>
-                <td className="px-4 py-4 font-bold tabular-nums text-[#304B8E] whitespace-nowrap">
-                  {row.estimateRange}
-                </td>
-                <td className="px-4 py-4 font-semibold text-[#4688BD] whitespace-nowrap">
-                  {row.repairTime}
-                </td>
-                <td className="px-4 py-4 text-xs sm:text-sm font-medium text-[#1E293B]">
-                  {row.recommendedAction}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div>
+        <p className="sm:hidden mb-2 text-xs font-semibold text-[#4688BD]">
+          Swipe to see full rates →
+        </p>
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby={headingId}
+          data-lenis-prevent-horizontal
+          className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 focus-visible:outline-2 focus-visible:outline-[#4688BD]"
+        >
+          <div className="rounded-xl border border-[#DCDAC8] bg-white overflow-hidden min-w-[740px]">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">
+                Mumbai RO water purifier common problems, root causes,
+                transparent repair costs in INR, fix duration, and recommended
+                technician action
+              </caption>
+              <thead className="bg-[#F0EFE0]/70 border-b border-[#DCDAC8] text-xs font-bold uppercase tracking-wider text-[#304B8E]">
+                <tr>
+                  <th scope="col" className="px-4 py-3.5">
+                    Common RO Problem
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    Root Cause
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 whitespace-nowrap">
+                    Transparent Mumbai Cost (₹)
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 whitespace-nowrap">
+                    Fix Time
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    Recommended Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DCDAC8]">
+                {rows.map((row) => (
+                  <tr
+                    key={row.id}
+                    className="align-top transition-colors hover:bg-[#F0EFE0]/35"
+                  >
+                    <th scope="row" className="px-4 py-4 text-sm font-bold text-[#304B8E]">
+                      {row.problemTitle}
+                    </th>
+                    <td className="px-4 py-4 text-sm text-[#1E293B] leading-relaxed">
+                      {row.likelyCause}
+                    </td>
+                    <td className="px-4 py-4 text-sm font-bold tabular-nums text-[#304B8E] whitespace-nowrap">
+                      {row.estimateRange}
+                    </td>
+                    <td className="px-4 py-4 text-sm font-semibold text-[#4688BD] whitespace-nowrap">
+                      {row.repairTime}
+                    </td>
+                    <td className="px-4 py-4 text-sm font-medium text-[#1E293B]">
+                      {row.recommendedAction}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       {compact ? (

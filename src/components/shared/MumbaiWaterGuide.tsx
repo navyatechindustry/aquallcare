@@ -157,12 +157,12 @@ export function MumbaiWaterGuide({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 py-1 overflow-visible">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 py-1 overflow-visible">
           {PRIORITY_LOCALITIES.map((loc) => (
             <Link
               key={loc.slug}
               href={`/${loc.slug}`}
-              className={`group flex flex-col justify-between rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/40 p-3.5 hover:bg-white ${BTN_PILL_CLASSES}`}
+              className={`group flex flex-col justify-between rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/40 p-3 sm:p-3.5 hover:bg-white ${BTN_PILL_CLASSES}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#304B8E] group-hover:text-[#4688BD]">

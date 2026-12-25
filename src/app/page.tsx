@@ -71,20 +71,23 @@ export default function HomePage() {
 
       {/* 1. Hero Section (Mumbai Doorstep Dispatch) */}
       <section className="bg-[#F0EFE0]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <LiveDispatchBadge />
 
-              <h1 className="mt-4 sm:mt-5 text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-[#304B8E] leading-[1.12]">
+              <h1 className="mt-3 sm:mt-5 text-[1.75rem] leading-tight sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#304B8E]">
                 Certified RO Water Purifier Repair &amp; Genuine Filter Service
                 in Mumbai
               </h1>
 
-              <p className="mt-4 text-base sm:text-lg text-[#1E293B] leading-relaxed max-w-2xl">
-                Certified multi-brand technicians arrive at your flat within
-                60–90 minutes with calibrated digital TDS testing equipment and
-                genuine factory-sealed replacement cartridges.
+              <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#1E293B] leading-relaxed max-w-2xl">
+                Multi-brand technicians arrive within 60–90 minutes with digital
+                TDS testing and serialized QR parts —{" "}
+                <strong className="font-semibold text-[#304B8E]">
+                  inspection starting at ₹299
+                </strong>
+                .
               </p>
 
               <HeroActions />
@@ -121,7 +124,10 @@ export default function HomePage() {
       <VerifiedMetricsBand showTrustPills />
 
       {/* 2. Interactive Bookable Services Catalog (With Sorting) */}
-      <section className="py-14 sm:py-16 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="services"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 sm:py-16 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -201,7 +207,10 @@ export default function HomePage() {
       </section>
 
       {/* 6. Transparent Mumbai RO Rate Card Table (AEO/GEO Optimized) */}
-      <section className="py-14 sm:py-16 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="rate-card"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 sm:py-16 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-6">
             <span className="inline-block rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -225,7 +234,10 @@ export default function HomePage() {
       </section>
 
       {/* 7. Priority 12 Mumbai Dispatch Zones */}
-      <section id="areas" className="py-14 sm:py-16 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="areas"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 sm:py-16 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -248,28 +260,30 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
+          <div className={`grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
             {PRIORITY_LOCALITIES.map((loc) => (
               <Link
                 key={loc.slug}
                 href={`/${loc.slug}`}
-                className={`group flex flex-col justify-between rounded-xl border bg-[#F0EFE0]/45 p-4 hover:bg-white ${CARD_LIFT_CLASSES}`}
+                className={`group flex flex-col justify-between rounded-xl border bg-[#F0EFE0]/45 p-3.5 sm:p-4 hover:bg-white ${CARD_LIFT_CLASSES}`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <MapPin
-                      className="h-4 w-4 text-[#4688BD] shrink-0"
+                      className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#4688BD] shrink-0"
                       aria-hidden="true"
                     />
-                    <h3 className="text-base font-bold text-[#304B8E] group-hover:text-[#4688BD]">
+                    <h3 className="text-sm sm:text-base font-bold text-[#304B8E] group-hover:text-[#4688BD] truncate">
                       {loc.name}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-[#83D7EA]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#304B8E] whitespace-nowrap">
+                  <span className="self-start rounded-full bg-[#83D7EA]/25 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#304B8E] whitespace-nowrap">
                     {loc.eta}
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-[#1E293B]">{loc.shortTag}</p>
+                <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs text-[#1E293B] line-clamp-2 leading-snug">
+                  {loc.shortTag}
+                </p>
               </Link>
             ))}
           </div>
@@ -298,7 +312,10 @@ export default function HomePage() {
       </section>
 
       {/* 9. Answer-First FAQ Section */}
-      <section className="py-14 sm:py-16 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="faq"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 sm:py-16 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion
             faqs={HOMEPAGE_FAQS}
@@ -309,7 +326,10 @@ export default function HomePage() {
       </section>
 
       {/* 10. Instant Doorstep Booking Strip */}
-      <section className="py-14 sm:py-16 bg-[#F0EFE0]">
+      <section
+        id="booking"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 sm:py-16 bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <InlineBookingStrip />
         </div>

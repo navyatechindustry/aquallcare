@@ -119,8 +119,9 @@ export function CartDrawer() {
       onClose={handleClose}
       {...({ closedby: "any" } as Record<string, string>)}
       className="clinical-drawer ml-auto mr-0 my-0 h-dvh max-h-dvh w-full max-w-md border-l border-[#DCDAC8] bg-white p-0 text-[#1E293B] shadow-2xl"
+      data-lenis-prevent
     >
-      <div className="flex h-full flex-col">
+      <div className="flex h-full flex-col" data-lenis-prevent>
         <div className="flex items-center justify-between gap-3 border-b border-[#DCDAC8] bg-[#F0EFE0] px-5 py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag
@@ -147,7 +148,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 py-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#DCDAC8] bg-[#F0EFE0] text-[#304B8E]">
@@ -274,7 +275,7 @@ export function CartDrawer() {
                   id="drawer-locality"
                   value={selectedLocality}
                   onChange={(e) => setSelectedLocality(e.target.value)}
-                  className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3 py-2 text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
+                  className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3 py-2 text-base sm:text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
                 >
                   {LOCALITY_NAMES.map((loc) => (
                     <option key={loc} value={loc}>
@@ -291,7 +292,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 ? (
-          <div className="border-t border-[#DCDAC8] bg-[#F0EFE0] px-5 py-4 space-y-3 overflow-visible">
+          <div className="shrink-0 border-t border-[#DCDAC8] bg-[#F0EFE0] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3 overflow-visible">
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-[#1E293B]">
                 <span>Parts Subtotal</span>

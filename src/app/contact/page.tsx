@@ -171,23 +171,23 @@ export default function ContactPage() {
           <p className="mt-2 text-sm text-[#1E293B] max-w-3xl">
             {BUSINESS.coverageNote}
           </p>
-          <div className={`mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
+          <div className={`mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
             {PRIORITY_LOCALITIES.map((loc) => (
               <Link
                 key={loc.slug}
                 href={`/${loc.slug}`}
-                className={`flex items-center justify-between rounded-xl border bg-white p-4 ${CARD_LIFT_CLASSES}`}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 rounded-xl border bg-white p-3.5 sm:p-4 ${CARD_LIFT_CLASSES}`}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <MapPin
-                    className="h-4 w-4 text-[#4688BD]"
+                    className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#4688BD] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="font-semibold text-[#304B8E]">
+                  <span className="text-sm sm:text-base font-semibold text-[#304B8E] truncate">
                     {loc.name}
                   </span>
                 </div>
-                <span className="rounded-full bg-[#83D7EA]/25 px-2.5 py-0.5 text-xs font-semibold text-[#304B8E]">
+                <span className="self-start sm:self-auto rounded-full bg-[#83D7EA]/25 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-[#304B8E] whitespace-nowrap">
                   {loc.eta}
                 </span>
               </Link>

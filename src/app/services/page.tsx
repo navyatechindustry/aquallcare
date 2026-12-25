@@ -90,7 +90,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]/60">
+      <section
+        id="services"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]/60"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ServiceCatalogClient showCategoryFilters />
         </div>
@@ -132,7 +135,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="rate-card"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
@@ -157,13 +163,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="diagnostics"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SymptomCostTable />
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="faq"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion
             faqs={SERVICES_PAGE_FAQS}
@@ -172,7 +184,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-14 bg-white">
+      <section
+        id="booking"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <InlineBookingStrip />
         </div>

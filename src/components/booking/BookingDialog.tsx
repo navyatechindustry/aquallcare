@@ -50,7 +50,7 @@ function BookingFormBody({ prefill }: { prefill: BookingPrefill }) {
           id="modal-service"
           value={serviceTitle}
           onChange={(e) => setServiceTitle(e.target.value)}
-          className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
+          className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
         >
           {BOOKABLE_SERVICES.map((svc) => (
             <option key={svc.id} value={svc.title}>
@@ -77,7 +77,7 @@ function BookingFormBody({ prefill }: { prefill: BookingPrefill }) {
             placeholder="e.g. Rohan Deshmukh"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
-            className="clinical-input w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:outline-none"
+            className="clinical-input w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:outline-none"
           />
           <p className="field-error-msg mt-1 text-xs text-red-600">
             Please enter your name.
@@ -95,7 +95,7 @@ function BookingFormBody({ prefill }: { prefill: BookingPrefill }) {
             id="modal-locality"
             value={locality}
             onChange={(e) => setLocality(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
+            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
           >
             {LOCALITY_NAMES.map((loc) => (
               <option key={loc} value={loc}>
@@ -120,7 +120,7 @@ function BookingFormBody({ prefill }: { prefill: BookingPrefill }) {
           placeholder="e.g. Kent leaking / low flow"
           value={brandOrIssue}
           onChange={(e) => setBrandOrIssue(e.target.value)}
-          className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:outline-none"
+          className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:outline-none"
         />
       </div>
 
@@ -200,6 +200,7 @@ export function BookingDialog() {
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: "any" } as Record<string, string>)}

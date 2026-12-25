@@ -127,7 +127,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             id="pdp-qty"
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
-            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm font-medium text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
+            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
           >
             {[1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>
@@ -148,7 +148,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             id="pdp-locality"
             value={selectedLocality}
             onChange={(e) => setSelectedLocality(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-sm font-medium text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
+            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#1E293B] focus:border-[#4688BD] focus:outline-none"
           >
             {LOCALITY_NAMES.map((loc) => (
               <option key={loc} value={loc}>

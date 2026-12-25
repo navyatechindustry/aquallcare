@@ -41,7 +41,8 @@ export function ShopCatalogClient() {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div
-          className="flex flex-wrap gap-2 py-1 overflow-visible"
+          data-lenis-prevent-horizontal
+          className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible gap-2 py-1.5 -mx-4 px-4 sm:mx-0 sm:px-0"
           role="group"
           aria-label="Filter spare parts by category"
         >
@@ -53,7 +54,7 @@ export function ShopCatalogClient() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`inline-flex min-h-[48px] items-center rounded-full px-4 py-2 text-xs font-semibold ${BTN_PILL_CLASSES} ${
+                className={`inline-flex shrink-0 min-h-[44px] sm:min-h-[48px] items-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap ${BTN_PILL_CLASSES} ${
                   active
                     ? "border border-[#304B8E] bg-[#4688BD] text-white"
                     : "border border-[#DCDAC8] bg-white text-[#304B8E] hover:text-[#4688BD]"
@@ -76,7 +77,7 @@ export function ShopCatalogClient() {
             id="shop-sort-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortMode)}
-            className="min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2 text-xs font-semibold text-[#304B8E] focus:border-[#4688BD] focus:outline-none"
+            className="min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2 text-base sm:text-xs font-semibold text-[#304B8E] focus:border-[#4688BD] focus:outline-none"
           >
             <option value="featured">Featured</option>
             <option value="price_asc">Price: Low to High</option>

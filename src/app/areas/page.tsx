@@ -42,7 +42,7 @@ export default function AreasPage() {
         data={[buildBreadcrumbSchema(breadcrumbs), buildLocalBusinessSchema()]}
       />
 
-      <section className="border-b border-[#DCDAC8] bg-[#F0EFE0] py-12 sm:py-16">
+      <section className="border-b border-[#DCDAC8] bg-[#F0EFE0] pt-6 pb-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={breadcrumbs} />
           <div className="max-w-3xl">
@@ -50,7 +50,7 @@ export default function AreasPage() {
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {BUSINESS.dispatchCore} • {BUSINESS.dispatchAverage}
             </span>
-            <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold text-[#304B8E]">
+            <h1 className="mt-3 sm:mt-4 text-[1.75rem] leading-tight sm:text-4xl lg:text-5xl font-extrabold text-[#304B8E]">
               Mumbai RO Service Coverage &amp; 12 Priority Rapid-Response Hubs
             </h1>
             <p className="mt-3 text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -73,35 +73,35 @@ export default function AreasPage() {
                 <h2 className="text-xl sm:text-2xl font-bold text-[#304B8E] pb-3 border-b border-[#DCDAC8]">
                   {zone} Dispatch Hubs
                 </h2>
-                <div className={`mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 ${GRID_LIFT_WRAPPER_CLASSES}`}>
+                <div className={`mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 ${GRID_LIFT_WRAPPER_CLASSES}`}>
                   {zoneLocalities.map((loc) => (
                     <Link
                       key={loc.slug}
                       href={`/${loc.slug}`}
-                      className={`group flex flex-col justify-between rounded-xl border bg-[#F0EFE0]/45 p-5 hover:bg-white ${CARD_LIFT_CLASSES}`}
+                      className={`group flex flex-col justify-between rounded-xl border bg-[#F0EFE0]/45 p-3.5 sm:p-5 hover:bg-white ${CARD_LIFT_CLASSES}`}
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                          <div className="flex items-center gap-1.5 min-w-0">
                             <MapPin
-                              className="h-4 w-4 text-[#4688BD]"
+                              className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#4688BD] shrink-0"
                               aria-hidden="true"
                             />
-                            <h3 className="text-lg font-bold text-[#304B8E] group-hover:text-[#4688BD]">
-                              RO Repair in {loc.name}
+                            <h3 className="text-sm sm:text-lg font-bold text-[#304B8E] group-hover:text-[#4688BD] truncate">
+                              {loc.name}
                             </h3>
                           </div>
-                          <span className="rounded-full bg-[#83D7EA]/25 px-2.5 py-0.5 text-xs font-semibold text-[#304B8E]">
+                          <span className="self-start sm:self-auto rounded-full bg-[#83D7EA]/25 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-[#304B8E] whitespace-nowrap">
                             {loc.eta}
                           </span>
                         </div>
-                        <p className="mt-2 text-sm text-[#1E293B]">
+                        <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#1E293B] line-clamp-2">
                           {loc.shortTag}
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#4688BD] group-hover:text-[#304B8E]">
-                        View {loc.name} TDS &amp; Rate Card
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="mt-3 sm:mt-4 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#4688BD] group-hover:text-[#304B8E]">
+                        <span className="truncate">View {loc.name} Guide</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </span>
                     </Link>
                   ))}

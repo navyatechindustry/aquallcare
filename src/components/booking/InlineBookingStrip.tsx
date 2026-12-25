@@ -72,7 +72,7 @@ export function InlineBookingStrip({
             placeholder="Your full name"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
-            className="clinical-input w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:bg-white focus:outline-none"
+            className="clinical-input w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:bg-white focus:outline-none"
           />
           <p className="field-error-msg mt-1 text-xs text-red-600">
             Please enter your name.
@@ -90,7 +90,7 @@ export function InlineBookingStrip({
             id={`${formId}-locality`}
             value={locality}
             onChange={(e) => setLocality(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-sm text-[#1E293B] focus:border-[#4688BD] focus:bg-white focus:outline-none"
+            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] focus:border-[#4688BD] focus:bg-white focus:outline-none"
           >
             {LOCALITY_NAMES.map((loc) => (
               <option key={loc} value={loc}>
@@ -114,7 +114,7 @@ export function InlineBookingStrip({
             placeholder="e.g. Aquaguard slow water / filter change"
             value={brandOrIssue}
             onChange={(e) => setBrandOrIssue(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:bg-white focus:outline-none"
+            className="w-full min-h-[48px] rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/35 px-3.5 py-2.5 text-base sm:text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:border-[#4688BD] focus:bg-white focus:outline-none"
           />
         </div>
 

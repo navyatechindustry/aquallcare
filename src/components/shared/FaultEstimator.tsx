@@ -66,7 +66,7 @@ export function FaultEstimator({
   });
 
   return (
-    <div className="rounded-xl border border-[#DCDAC8] bg-white p-5 sm:p-8">
+    <div className="rounded-xl border border-[#DCDAC8] bg-white p-4 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -91,7 +91,7 @@ export function FaultEstimator({
       <div
         role="radiogroup"
         aria-labelledby={`${baseId}-heading`}
-        className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 py-1 overflow-visible"
+        className="mt-4 sm:mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 py-1 overflow-visible"
       >
         {ESTIMATOR_FAULTS.map((fault, index) => {
           const isSelected = fault.id === selectedFault.id;
@@ -107,7 +107,7 @@ export function FaultEstimator({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setSelectedId(fault.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`inline-flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm font-semibold ${BTN_PILL_CLASSES} ${
+              className={`inline-flex min-h-[46px] sm:min-h-[48px] items-center justify-between gap-1.5 rounded-xl border px-3 py-2 text-left text-xs sm:text-sm font-semibold ${BTN_PILL_CLASSES} ${
                 isSelected
                   ? "border-[#304B8E] bg-[#304B8E] text-white"
                   : "border-[#DCDAC8] bg-[#F0EFE0]/50 text-[#304B8E] hover:bg-white"
@@ -132,7 +132,7 @@ export function FaultEstimator({
 
       <div
         aria-live="polite"
-        className="mt-5 rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/45 p-5 sm:p-6 min-h-[235px] sm:min-h-[180px] flex flex-col justify-between gap-5"
+        className="mt-4 sm:mt-5 rounded-xl border border-[#DCDAC8] bg-[#F0EFE0]/45 p-4 sm:p-6 min-h-[210px] sm:min-h-[180px] flex flex-col justify-between gap-4 sm:gap-5"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-6 space-y-2">

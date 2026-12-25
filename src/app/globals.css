@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Trigger hover states when ANY hover-capable input (mouse/trackpad) exists,
-   so Windows touchscreen laptops keep full hover while pure touch devices do not. */
+/* Trigger hover states strictly on devices supporting true hover + fine pointer,
+   preventing sticky hover states on smartphones and touchscreens. */
 @custom-variant hover {
   &:hover {
-    @media (any-hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       @slot;
     }
   }
@@ -37,9 +37,41 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
     color: var(--text-body);
     background-color: var(--bg-ivory);
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 88px;
+    }
+  }
+
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch],
+  .lenis [data-lenis-prevent-keyboard],
+  .lenis [data-lenis-prevent-vertical],
+  .lenis [data-lenis-prevent-horizontal] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
   }
 
   body {
@@ -62,6 +94,26 @@
     outline: 2px solid var(--aqua-accent);
     outline-offset: 2px;
   }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [role="radio"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @layer components {
@@ -93,7 +145,7 @@
     transform: scale(0.95);
   }
 
-  @media (any-hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .btn-interactive:hover:not(:active) {
       transform: translate3d(0, -2px, 0) scale(1.04);
     }
@@ -134,6 +186,14 @@
       transform: scale(1.1);
     }
 
+    .card-lift:hover,
+    .card-interactive:hover {
+      transform: translate3d(0, -6px, 0) scale(1.03);
+      z-index: 10;
+      border-color: #4688BD;
+      box-shadow: 0 16px 34px -8px rgba(48, 75, 142, 0.22);
+    }
+
     /* Upgraded Verified Stats Card Hover Lift, Glow & Shine Sweep */
     .stat-card:hover {
       transform: translate3d(0, -6px, 0) scale(1.02);
@@ -145,6 +205,21 @@
     .stat-card:hover .stat-card-shine::before {
       transform: translate3d(140%, 0, 0) skewX(-20deg);
     }
+  }
+
+  .card-lift,
+  .card-interactive {
+    position: relative;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease-out,
+      box-shadow 280ms ease-out;
+    will-change: transform;
+  }
+
+  .card-lift:active,
+  .card-interactive:active {
+    transform: scale(0.98);
   }
 
   .stat-card {
@@ -291,84 +366,33 @@ dialog.clinical-drawer[open] {
   white-space: nowrap !important;
 }
 
-/* Responsive Rate Card Table via Container Query */
-.rate-table-wrapper {
-  container-type: inline-size;
-  max-inline-size: 100%;
-}
-
+/* Responsive SEO/AIO Tables keep native semantic <table> horizontally scrollable on mobile */
 .rate-table {
-  --col-1: "Service / Genuine Part";
-  --col-2: "Price";
-  --col-3: "Est. Time";
-  --col-4: "Warranty";
   border-collapse: separate;
   border-spacing: 0;
 }
 
-@container (width < 640px) {
-  .rate-table,
-  .rate-table thead,
-  .rate-table tbody,
-  .rate-table tr,
-  .rate-table th,
-  .rate-table td {
-    display: block;
-  }
+/* Header scroll progress indicator (compositor-driven where supported, rAF scaleX fallback in TSX) */
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
 
-  .rate-table thead {
-    display: none;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes aqua-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
 
-  .rate-table tbody tr {
-    margin-block-end: 0.75rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-    background: var(--surface-white);
-    overflow: hidden;
-  }
-
-  .rate-table tbody th {
-    background: color-mix(in srgb, var(--bg-ivory) 55%, var(--surface-white));
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 0.875rem 1rem;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .rate-table tbody td {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.625rem 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.875rem;
-  }
-
-  .rate-table tbody td:last-child {
-    border-bottom: 0;
-  }
-
-  .rate-table tbody td:nth-child(2)::before {
-    content: var(--col-2);
-    font-weight: 600;
-    color: var(--deep-navy);
-    flex-shrink: 0;
-  }
-
-  .rate-table tbody td:nth-child(3)::before {
-    content: var(--col-3);
-    font-weight: 600;
-    color: var(--deep-navy);
-    flex-shrink: 0;
-  }
-
-  .rate-table tbody td:nth-child(4)::before {
-    content: var(--col-4);
-    font-weight: 600;
-    color: var(--deep-navy);
-    flex-shrink: 0;
+    .scroll-progress-bar {
+      animation: aqua-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
   }
 }
 
@@ -389,10 +413,10 @@ dialog.clinical-drawer[open] {
   }
 }
 
-/* Prevent sticky hover zoom/lift states on pure touch devices (without a mouse/trackpad) */
-@media (any-hover: none) {
+/* Prevent sticky hover zoom/lift states on pure touch devices */
+@media (hover: none), (pointer: coarse) {
   .card-lift:hover,
-  .card-lift:active,
+  .card-interactive:hover,
   .stat-card:hover {
     scale: 1 !important;
     translate: none !important;

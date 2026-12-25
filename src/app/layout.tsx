@@ -10,11 +10,12 @@ import { DesktopQuickReach } from "@/components/layout/DesktopQuickReach";
 import { BookingDialog } from "@/components/booking/BookingDialog";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
@@ -74,24 +75,26 @@ export default function RootLayout({
       lang="en-IN"
       className={`${plusJakarta.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F0EFE0] text-[#1E293B]">
+      <body className="min-h-screen flex flex-col bg-[#F0EFE0] text-[#1E293B] overflow-x-clip">
         <CartProvider>
           <BookingProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#304B8E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-            >
-              Skip to main content
-            </a>
-            <Header />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-            <MobileStickyBar />
-            <DesktopQuickReach />
-            <BookingDialog />
-            <CartDrawer />
+            <SmoothScrollProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#304B8E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+              >
+                Skip to main content
+              </a>
+              <Header />
+              <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
+                {children}
+              </main>
+              <Footer />
+              <MobileStickyBar />
+              <DesktopQuickReach />
+              <BookingDialog />
+              <CartDrawer />
+            </SmoothScrollProvider>
           </BookingProvider>
         </CartProvider>
         <TrackingScripts />

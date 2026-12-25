@@ -82,7 +82,8 @@ export function ServiceCatalogClient({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {showCategoryFilters ? (
           <div
-            className="flex flex-wrap gap-2 py-1 overflow-visible"
+            data-lenis-prevent-horizontal
+            className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible gap-2 py-1.5 -mx-4 px-4 sm:mx-0 sm:px-0"
             role="group"
             aria-label="Filter services by category"
           >
@@ -94,7 +95,7 @@ export function ServiceCatalogClient({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategory(cat)}
-                  className={`inline-flex min-h-[48px] items-center rounded-full px-4 py-2 text-xs font-semibold ${BTN_PILL_CLASSES} ${
+                  className={`inline-flex shrink-0 min-h-[44px] sm:min-h-[48px] items-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap ${BTN_PILL_CLASSES} ${
                     active
                       ? "border border-[#304B8E] bg-[#4688BD] text-white"
                       : "border border-[#DCDAC8] bg-white text-[#304B8E] hover:text-[#4688BD]"
@@ -123,7 +124,7 @@ export function ServiceCatalogClient({
             id="service-sort-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as ServiceSortOption)}
-            className="min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#304B8E] focus:border-[#4688BD] focus:outline-none"
+            className="min-h-[48px] rounded-xl border border-[#DCDAC8] bg-white px-3.5 py-2 text-base sm:text-sm font-semibold text-[#304B8E] focus:border-[#4688BD] focus:outline-none"
           >
             <option value="default">Default</option>
             <option value="most_recent">Most recent</option>
@@ -148,7 +149,7 @@ export function ServiceCatalogClient({
           return (
             <article
               key={svc.id}
-              className={`sortable-card-item group flex flex-col justify-between rounded-xl border bg-white p-6 ${CARD_LIFT_CLASSES}`}
+              className={`sortable-card-item group flex flex-col justify-between rounded-xl border bg-white p-5 sm:p-6 ${CARD_LIFT_CLASSES}`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -205,7 +206,7 @@ export function ServiceCatalogClient({
                         locality: defaultLocality,
                       })
                     }
-                    className={`min-h-[48px] rounded-xl bg-[#4688BD] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white ${BTN_OCEAN_CLASSES}`}
+                    className={`min-h-[46px] sm:min-h-[48px] rounded-xl bg-[#4688BD] px-3 py-2.5 text-sm font-semibold text-white whitespace-nowrap ${BTN_OCEAN_CLASSES}`}
                   >
                     Book Now
                   </button>
@@ -214,7 +215,7 @@ export function ServiceCatalogClient({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick(`service_${svc.slug}`)}
-                    className={`min-h-[48px] gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-xs sm:text-sm font-semibold text-white ${BTN_WHATSAPP_CLASSES}`}
+                    className={`min-h-[46px] sm:min-h-[48px] gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-sm font-semibold text-white whitespace-nowrap ${BTN_WHATSAPP_CLASSES}`}
                   >
                     <MessageCircle
                       className="h-3.5 w-3.5"

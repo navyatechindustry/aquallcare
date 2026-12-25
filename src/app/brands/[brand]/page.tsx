@@ -146,51 +146,59 @@ export default async function BrandServicePage({
           </div>
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#304B8E] mb-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#304B8E] mb-3">
               Common {profile.brandName} Fault Diagnostics &amp; Estimated Costs
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-[#DCDAC8]">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F0EFE0]/60 border-b border-[#DCDAC8] text-xs font-bold uppercase tracking-wider text-[#304B8E]">
-                  <tr>
-                    <th scope="col" className="px-5 py-3.5">
-                      Observed Symptom
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      Likely Root Cause
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      Field Resolution
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      Typical Cost
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#DCDAC8] bg-white">
-                  {profile.commonFaults.map((fault) => (
-                    <tr key={fault.symptom}>
-                      <th
-                        scope="row"
-                        className="px-5 py-4 font-semibold text-[#304B8E]"
-                      >
-                        {fault.symptom}
+            <p className="sm:hidden mb-2 text-xs font-semibold text-[#4688BD]">
+              Swipe to see full diagnostics →
+            </p>
+            <div
+              data-lenis-prevent-horizontal
+              className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"
+            >
+              <div className="min-w-[640px] rounded-xl border border-[#DCDAC8] overflow-hidden bg-white">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[#F0EFE0]/60 border-b border-[#DCDAC8] text-xs font-bold uppercase tracking-wider text-[#304B8E]">
+                    <tr>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5">
+                        Observed Symptom
                       </th>
-                      <td className="px-5 py-4 text-[#1E293B]">
-                        {fault.likelyCause}
-                      </td>
-                      <td className="px-5 py-4 text-[#1E293B]">
-                        {fault.typicalFix}
-                      </td>
-                      <td className="px-5 py-4 font-semibold text-[#304B8E] whitespace-nowrap">
-                        <span className="rounded-full bg-[#83D7EA]/25 px-2.5 py-1 text-xs">
-                          {fault.estimatedCost}
-                        </span>
-                      </td>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5">
+                        Likely Root Cause
+                      </th>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5">
+                        Field Resolution
+                      </th>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5 whitespace-nowrap">
+                        Typical Cost
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#DCDAC8] bg-white">
+                    {profile.commonFaults.map((fault) => (
+                      <tr key={fault.symptom}>
+                        <th
+                          scope="row"
+                          className="px-4 sm:px-5 py-4 text-sm font-semibold text-[#304B8E]"
+                        >
+                          {fault.symptom}
+                        </th>
+                        <td className="px-4 sm:px-5 py-4 text-sm text-[#1E293B]">
+                          {fault.likelyCause}
+                        </td>
+                        <td className="px-4 sm:px-5 py-4 text-sm text-[#1E293B]">
+                          {fault.typicalFix}
+                        </td>
+                        <td className="px-4 sm:px-5 py-4 text-sm font-semibold text-[#304B8E] whitespace-nowrap">
+                          <span className="rounded-full bg-[#83D7EA]/25 px-2.5 py-1 text-xs font-bold text-[#304B8E]">
+                            {fault.estimatedCost}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>

@@ -15,7 +15,7 @@ export function DesktopQuickReach() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="hidden md:block fixed bottom-6 right-6 z-40 overflow-visible">
+    <div className="hidden md:flex flex-col items-end fixed bottom-6 right-6 z-40 overflow-visible">
       {open ? (
         <div
           id="desktop-quick-reach-panel"

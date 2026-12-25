@@ -46,7 +46,7 @@ export function LocationPageTemplate({
 
   return (
     <div className="bg-[#F0EFE0]">
-      <section className="border-b border-[#DCDAC8] bg-[#F0EFE0] pt-5 pb-10 sm:py-16">
+      <section className="border-b border-[#DCDAC8] bg-[#F0EFE0] pt-6 pb-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -61,57 +61,62 @@ export function LocationPageTemplate({
               <LiveDispatchBadge />
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#83D7EA] bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#83D7EA] bg-[#83D7EA]/25 px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#304B8E]">
+                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {location.eta} Doorstep Arrival in {location.name} •{" "}
-                    {location.zone}
+                    {location.eta} Arrival in {location.name} • {location.zone}
                   </span>
                 </span>
-                <span className="inline-flex items-center rounded-full border border-[#DCDAC8] bg-white px-3 py-1 text-xs font-bold text-[#304B8E]">
-                  From ₹299 Inspection
+                <span className="inline-flex items-center rounded-full border border-[#DCDAC8] bg-white px-3 py-1 text-[11px] sm:text-xs font-bold text-[#304B8E]">
+                  From ₹299 Checkup
                 </span>
               </div>
 
-              <h1 className="mt-3 sm:mt-4 text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#304B8E] leading-[1.14]">
+              <h1 className="mt-3 sm:mt-4 text-[1.75rem] leading-tight sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#304B8E]">
                 {location.h1}
               </h1>
 
-              <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#1E293B] leading-relaxed">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-[#1E293B] leading-relaxed">
                 {location.heroIntro}
               </p>
 
-              <div className="mt-5 sm:mt-7 overflow-visible">
-                <div className="flex flex-wrap gap-2.5 sm:gap-3 py-1 overflow-visible">
+              <div className="mt-4 sm:mt-7 overflow-visible">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 py-1 overflow-visible">
                   <a
                     href={`tel:${BUSINESS.phoneE164}`}
                     onClick={() => trackCallClick(`loc_${location.slug}`)}
-                    className={`min-h-[48px] gap-2 rounded-xl bg-[#304B8E] px-5 py-3 text-sm font-semibold text-white ${BTN_NAVY_CLASSES}`}
+                    className={`min-h-[48px] gap-2 rounded-xl bg-[#304B8E] px-3.5 sm:px-5 py-3 text-sm font-semibold text-white whitespace-nowrap ${BTN_NAVY_CLASSES}`}
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>Call {BUSINESS.phoneDisplay}</span>
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="sm:hidden">Call Now</span>
+                    <span className="hidden sm:inline">
+                      Call {BUSINESS.phoneDisplay}
+                    </span>
                   </a>
                   <a
                     href={waLocalityUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick(`loc_${location.slug}`)}
-                    className={`min-h-[48px] gap-2 rounded-xl bg-[#16A34A] px-5 py-3 text-sm font-semibold text-white ${BTN_WHATSAPP_CLASSES}`}
+                    className={`min-h-[48px] gap-2 rounded-xl bg-[#16A34A] px-3.5 sm:px-5 py-3 text-sm font-semibold text-white whitespace-nowrap ${BTN_WHATSAPP_CLASSES}`}
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>WhatsApp for {location.name}</span>
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="sm:hidden">WhatsApp</span>
+                    <span className="hidden sm:inline">
+                      WhatsApp for {location.name}
+                    </span>
                   </a>
                   <button
                     type="button"
                     onClick={() => openBooking({ locality: location.name })}
-                    className={`min-h-[48px] gap-2 rounded-xl border border-[#DCDAC8] bg-white px-5 py-3 text-sm font-semibold text-[#304B8E] ${BTN_OUTLINE_CLASSES}`}
+                    className={`col-span-2 sm:col-auto min-h-[48px] gap-2 rounded-xl border border-[#DCDAC8] bg-white px-4 sm:px-5 py-3 text-sm font-semibold text-[#304B8E] whitespace-nowrap ${BTN_OUTLINE_CLASSES}`}
                   >
                     <span>Book {location.eta} Slot</span>
                   </button>
                 </div>
                 <p className="mt-2.5 text-xs font-medium text-[#1E293B]">
-                  Flat ₹299 diagnostic • Verified digital TDS check before
-                  billing • 100% serialized parts
+                  Flat ₹299 diagnostic • Verified TDS check before billing •
+                  100% serialized parts
                 </p>
               </div>
 
@@ -196,7 +201,10 @@ export function LocationPageTemplate({
         ]}
       />
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="local-tds"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -306,7 +314,10 @@ export function LocationPageTemplate({
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="rate-card"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
@@ -331,7 +342,10 @@ export function LocationPageTemplate({
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-white">
+      <section
+        id="reviews"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-white"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <span className="inline-block rounded-full bg-[#83D7EA]/25 px-3 py-1 text-xs font-semibold text-[#304B8E]">
@@ -366,7 +380,10 @@ export function LocationPageTemplate({
         </div>
       </section>
 
-      <section className="py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]">
+      <section
+        id="faq"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 border-b border-[#DCDAC8] bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion
             faqs={location.faqs}
@@ -376,7 +393,10 @@ export function LocationPageTemplate({
         </div>
       </section>
 
-      <section className="py-14 bg-[#F0EFE0]">
+      <section
+        id="booking"
+        className="scroll-mt-[76px] md:scroll-mt-[88px] py-14 bg-[#F0EFE0]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-[#304B8E]">
@@ -386,23 +406,23 @@ export function LocationPageTemplate({
               Our field network seamlessly connects {location.name} with
               surrounding neighbourhoods:
             </p>
-            <div className={`mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
+            <div className={`mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 ${GRID_LIFT_WRAPPER_CLASSES}`}>
               {neighbors.map((n) => (
                 <Link
                   key={n.slug}
                   href={`/${n.slug}`}
-                  className={`group flex items-center justify-between rounded-xl border bg-white p-4 ${CARD_LIFT_CLASSES}`}
+                  className={`group flex items-center justify-between gap-2 rounded-xl border bg-white p-3.5 sm:p-4 ${CARD_LIFT_CLASSES}`}
                 >
-                  <div>
-                    <p className="font-semibold text-[#304B8E] group-hover:text-[#4688BD]">
-                      RO Repair {n.name}
+                  <div className="min-w-0">
+                    <p className="text-sm sm:text-base font-semibold text-[#304B8E] group-hover:text-[#4688BD] truncate">
+                      {n.name}
                     </p>
-                    <p className="text-xs text-[#1E293B] mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-[#1E293B] mt-0.5">
                       ETA: {n.eta}
                     </p>
                   </div>
                   <ArrowRight
-                    className="h-4 w-4 text-[#4688BD] group-hover:text-[#304B8E]"
+                    className="h-4 w-4 shrink-0 text-[#4688BD] group-hover:text-[#304B8E]"
                     aria-hidden="true"
                   />
                 </Link>
