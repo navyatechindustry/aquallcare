@@ -19,7 +19,7 @@ export const BUSINESS = {
   phoneDisplay: "+91 9967368098",
   phoneE164: "+919967368098",
   whatsappDigits: "919967368098",
-  email: "aquaallcare@gmail.com",
+  email: "aquaallcaremumbai@gmail.com",
   hours: "09:00 AM – 07:00 PM, All 7 Days",
   hoursSchema: {
     opens: "09:00",
