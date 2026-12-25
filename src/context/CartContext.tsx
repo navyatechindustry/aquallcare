@@ -30,6 +30,7 @@ interface CartContextValue {
   totalInr: number;
   selectedLocality: string;
   isDrawerOpen: boolean;
+  hasOpenedDrawer: boolean;
   hydrated: boolean;
   addItem: (
     product: Product,
@@ -132,6 +133,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => false
   );
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
 
   const items = useMemo<CartItem[]>(() => {
     const resolved: CartItem[] = [];
@@ -176,6 +178,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           : current.includeInstallation,
       });
       if (openCartAfter) {
+        setHasOpenedDrawer(true);
         setIsDrawerOpen(true);
       }
     },
@@ -228,7 +231,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
+  const openDrawer = useCallback(() => {
+    setHasOpenedDrawer(true);
+    setIsDrawerOpen(true);
+  }, []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
   const totalCount = useMemo(
@@ -267,6 +273,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       totalInr,
       selectedLocality: stored.selectedLocality,
       isDrawerOpen,
+      hasOpenedDrawer,
       hydrated,
       addItem,
       removeItem,
@@ -286,6 +293,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       totalInr,
       stored.selectedLocality,
       isDrawerOpen,
+      hasOpenedDrawer,
       hydrated,
       addItem,
       removeItem,

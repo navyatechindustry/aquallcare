@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 interface SmoothScrollContextValue {
   scrollToTop: () => void;
@@ -32,10 +32,31 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const hasMountedRef = useRef(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     let lenis: Lenis | null = null;
     let rafId = 0;
     let observer: MutationObserver | null = null;
+    let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
+    let disposed = false;
+
+    const cancelScheduledInit = () => {
+      if (
+        idleHandle !== null &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
+        window.cancelIdleCallback(idleHandle);
+        idleHandle = null;
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+        timeoutHandle = null;
+      }
+    };
 
     const syncDialogPause = () => {
       if (!lenis) return;
@@ -46,10 +67,44 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    const initLenis = () => {
-      if (mediaQuery.matches || lenis) return;
+    const destroyLenis = () => {
+      cancelScheduledInit();
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (lenis) {
+        lenis.destroy();
+        lenis = null;
+      }
+      lenisRef.current = null;
+    };
 
-      lenis = new Lenis({
+    const initDesktopLenis = async () => {
+      if (
+        disposed ||
+        lenis ||
+        !pointerQuery.matches ||
+        motionQuery.matches
+      ) {
+        return;
+      }
+
+      const { default: LenisCtor } = await import("lenis");
+      if (
+        disposed ||
+        lenis ||
+        !pointerQuery.matches ||
+        motionQuery.matches
+      ) {
+        return;
+      }
+
+      lenis = new LenisCtor({
         duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
@@ -73,35 +128,47 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       });
     };
 
-    const destroyLenis = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
+    const scheduleDesktopLenis = () => {
+      if (
+        disposed ||
+        lenis ||
+        !pointerQuery.matches ||
+        motionQuery.matches
+      ) {
+        return;
       }
-      if (observer) {
-        observer.disconnect();
-        observer = null;
+
+      cancelScheduledInit();
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(
+          () => {
+            idleHandle = null;
+            void initDesktopLenis();
+          },
+          { timeout: 1200 }
+        );
+      } else {
+        timeoutHandle = window.setTimeout(() => {
+          timeoutHandle = null;
+          void initDesktopLenis();
+        }, 150);
       }
-      if (lenis) {
-        lenis.destroy();
-        lenis = null;
-      }
-      lenisRef.current = null;
     };
 
-    initLenis();
+    scheduleDesktopLenis();
 
-    const handleMotionChange = () => {
-      if (mediaQuery.matches) {
+    const handleEnvironmentChange = () => {
+      if (!pointerQuery.matches || motionQuery.matches) {
         destroyLenis();
       } else {
-        initLenis();
+        scheduleDesktopLenis();
       }
     };
 
-    mediaQuery.addEventListener("change", handleMotionChange);
+    pointerQuery.addEventListener("change", handleEnvironmentChange);
+    motionQuery.addEventListener("change", handleEnvironmentChange);
 
-    // Intercept same-page hash links so Lenis glides cleanly below the sticky navbar.
+    // Intercept same-page hash links so desktop glides cleanly and mobile uses scroll-padding-top.
     const handleAnchorClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -152,7 +219,11 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       event.preventDefault();
 
       if (window.location.hash !== url.hash) {
-        window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+        window.history.pushState(
+          null,
+          "",
+          `${url.pathname}${url.search}${url.hash}`
+        );
       }
 
       const performScroll = () => {
@@ -165,7 +236,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
             offset: getHeaderOffset(),
           });
         } else {
-          destination.scrollIntoView({ behavior: "auto", block: "start" });
+          destination.scrollIntoView({
+            behavior: motionQuery.matches ? "auto" : "smooth",
+            block: "start",
+          });
         }
 
         if (id === "main-content") {
@@ -173,7 +247,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         }
       };
 
-      // Defer one frame when closing a modal/drawer (e.g. mobile nav links) so Lenis unlocks first.
       if (document.querySelector("dialog[open]")) {
         window.requestAnimationFrame(performScroll);
       } else {
@@ -184,8 +257,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      disposed = true;
       document.removeEventListener("click", handleAnchorClick);
-      mediaQuery.removeEventListener("change", handleMotionChange);
+      pointerQuery.removeEventListener("change", handleEnvironmentChange);
+      motionQuery.removeEventListener("change", handleEnvironmentChange);
       destroyLenis();
     };
   }, []);
@@ -197,7 +272,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
       if (hash.length > 1) {
-        const targetEl = document.getElementById(decodeURIComponent(hash.slice(1)));
+        const targetEl = document.getElementById(
+          decodeURIComponent(hash.slice(1))
+        );
         if (targetEl && lenisRef.current) {
           window.requestAnimationFrame(() => {
             lenisRef.current?.scrollTo(targetEl, {
@@ -211,7 +288,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
 
     if (hash.length > 1) {
-      const targetEl = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const targetEl = document.getElementById(
+        decodeURIComponent(hash.slice(1))
+      );
       if (targetEl) {
         window.requestAnimationFrame(() => {
           if (lenisRef.current) {

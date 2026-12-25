@@ -6,9 +6,7 @@ import { BookingProvider } from "@/context/BookingContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
-import { DesktopQuickReach } from "@/components/layout/DesktopQuickReach";
-import { BookingDialog } from "@/components/booking/BookingDialog";
-import { CartDrawer } from "@/components/shop/CartDrawer";
+import { DeferredOverlays } from "@/components/layout/DeferredOverlays";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
@@ -91,9 +89,7 @@ export default function RootLayout({
               </main>
               <Footer />
               <MobileStickyBar />
-              <DesktopQuickReach />
-              <BookingDialog />
-              <CartDrawer />
+              <DeferredOverlays />
             </SmoothScrollProvider>
           </BookingProvider>
         </CartProvider>

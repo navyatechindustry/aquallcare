@@ -10,6 +10,7 @@ export interface BookingPrefill {
 
 interface BookingContextValue {
   isOpen: boolean;
+  hasOpenedEver: boolean;
   sessionId: number;
   prefill: BookingPrefill;
   openBooking: (prefill?: BookingPrefill) => void;
@@ -20,12 +21,14 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpenedEver, setHasOpenedEver] = useState(false);
   const [sessionId, setSessionId] = useState(0);
   const [prefill, setPrefill] = useState<BookingPrefill>({});
 
   const openBooking = useCallback((nextPrefill?: BookingPrefill) => {
     setPrefill(nextPrefill ?? {});
     setSessionId((n) => n + 1);
+    setHasOpenedEver(true);
     setIsOpen(true);
   }, []);
 
@@ -34,8 +37,15 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ isOpen, sessionId, prefill, openBooking, closeBooking }),
-    [isOpen, sessionId, prefill, openBooking, closeBooking]
+    () => ({
+      isOpen,
+      hasOpenedEver,
+      sessionId,
+      prefill,
+      openBooking,
+      closeBooking,
+    }),
+    [isOpen, hasOpenedEver, sessionId, prefill, openBooking, closeBooking]
   );
 
   return (
