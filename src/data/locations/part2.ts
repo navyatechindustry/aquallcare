@@ -82,7 +82,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
       {
         question: "What happens if my Kurla RO repair requires a booster pump or SMPS?",
         answer:
-          "Our Kurla technicians carry factory-sealed 100 GPD booster pumps (₹1,599), surge-protected 24V/2.5A SMPS adapters (₹449), 24V solenoid valves (₹349), and food-grade pipe kits inside their service kits so nearly all mechanical or electrical breakdowns finish on the first visit.",
+          "Our Kurla technicians carry factory-sealed 100 GPD booster pumps (₹1,599), surge-protected 24V/2.5A SMPS adapters (₹1,249), 24V solenoid valves (₹349), and food-grade pipe kits inside their service kits so nearly all mechanical or electrical breakdowns finish on the first visit.",
       },
     ],
     neighborSlugs: [
@@ -132,7 +132,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     ],
     serviceCoverageHeading: "Affordable, Transparent RO Maintenance Across Antop Hill",
     serviceCoverageText:
-      "We serve government residential quarters, family apartments, and commercial shops across Antop Hill with zero inflated service fees. Whether you need a ₹399 outer pre-filter deep clean or an annual ₹2,999 AMC covering four preventive visits, every part comes factory-sealed for your inspection.",
+      "We serve government residential quarters, family apartments, and commercial shops across Antop Hill with zero inflated service fees. Whether you need a ₹399 outer pre-filter deep clean or an annual ₹4,999 AMC covering 3 scheduled visits/year (1 visit every 4 months), every part comes factory-sealed for your inspection.",
     commonLocalIssues: [
       "Weak upper-floor tap pressure causing RO low-pressure shutdowns in CGS Colony",
       "Heavy red rust clogging pre-filter spun cartridges within 3–4 months",
@@ -149,7 +149,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
       {
         author: "Mahesh Kamble",
         microLocation: "Shaikh Misry Marg, Antop Hill",
-        serviceDone: "Complete ₹1,499 Filter + Membrane Change",
+        serviceDone: "Complete ₹3,499 Filter + Membrane Change",
         quote:
           "Very polite service. Showed the digital TDS drop from 148 to 64 ppm and verified QR labels before fixing the filters.",
       },
@@ -168,7 +168,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
       {
         question: "Do you offer affordable annual maintenance plans for Antop Hill families?",
         answer:
-          "Yes. Our Comprehensive AMC costs ₹2,999/year for Antop Hill households and includes 4 quarterly scheduled cleanings, all serialized spun, sediment, carbon, and RO membrane replacements, plus unlimited emergency breakdown callouts with zero technician visiting fees for 365 days.",
+          "Yes. Our Comprehensive AMC costs ₹4,999/year for Antop Hill households and includes 3 scheduled visits/year (1 visit every 4 months), all serialized spun, sediment, carbon, and RO membrane replacements, plus unlimited emergency breakdown callouts with zero technician visiting fees for 365 days.",
       },
       {
         question: "What if I only want a single pre-filter spun and housing kit installed?",
@@ -242,7 +242,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
         microLocation: "Parsi Colony, Matunga",
         serviceDone: "Annual Comprehensive AMC Plan",
         quote:
-          "Punctual within 45 minutes and very respectful of our kitchen space. Having four scheduled cleanings per year takes all worry off our shoulders.",
+          "Punctual within 45 minutes and very respectful of our kitchen space. Having 3 scheduled visits/year (1 visit every 4 months) takes all worry off our shoulders.",
       },
     ],
     faqs: [
@@ -503,7 +503,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
     ],
     serviceCoverageHeading: "Complete Home & Commercial RO Maintenance Across Sewri",
     serviceCoverageText:
-      "From quick ₹399 pre-filter bowl cleanups and ₹499 new flat shifting installations to ₹1,499 serialized 4-stage + membrane overhauls, Sewri families and commercial offices rely on our published rates, QR authenticity checks, and zero-surprise billing. Technicians also inspect overhead-tank pressure and external spun seals during every preventive visit.",
+      "From quick ₹399 pre-filter bowl cleanups and ₹499 new flat shifting installations to ₹3,499 serialized 4-stage + membrane overhauls, Sewri families and commercial offices rely on our published rates, QR authenticity checks, and zero-surprise billing. Technicians also inspect overhead-tank pressure and external spun seals during every preventive visit.",
     commonLocalIssues: [
       "Construction dust & iron pipe sediment saturating pre-filters near Sewri Cross Rd",
       "Weak tank recovery from choked 80 GPD membranes or low booster pump PSI",
@@ -527,7 +527,7 @@ export const LOCATIONS_PART_2: LocationProfile[] = [
       {
         author: "Sunita Gawde",
         microLocation: "Zakaria Bunder Road, Sewri",
-        serviceDone: "Complete RO Filter + Membrane Service (₹1,499)",
+        serviceDone: "Complete RO Filter + Membrane Service (₹3,499)",
         quote:
           "Transparent pricing and prompt arrival from Parel hub. Let me verify every cartridge QR code before installation and dropped TDS from 310 ppm to 74 ppm.",
       },

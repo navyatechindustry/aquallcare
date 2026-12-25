@@ -30,9 +30,9 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
       "Most BMC municipal tap lines in Mumbai deliver 60 to 160 ppm TDS, while society borewell or tanker blends spike between 350 and 1,200+ ppm. We calibrate your purifier’s TDS controller or membrane output to maintain crisp, balanced drinking water safely between 50 and 120 ppm.",
   },
   {
-    question: "Does the ₹2,999 Annual Maintenance Contract cover all filters and membranes?",
+    question: "Does the ₹4,999 Annual Maintenance Contract cover all filters and membranes?",
     answer:
-      "Yes. Our ₹2,999 comprehensive annual AMC includes four scheduled quarterly preventive visits, unlimited emergency breakdown callouts with zero visitation charges, and serialized replacements of spun pre-filters, inline sediment, activated carbon stages, and the 80 GPD RO membrane over 365 days.",
+      "Yes. Our ₹4,999 comprehensive annual AMC includes 3 scheduled visits/year (1 visit every 4 months), unlimited emergency breakdown callouts with zero visitation charges, and serialized replacements of spun pre-filters, inline sediment, activated carbon stages, and the 80 GPD RO membrane over 365 days.",
   },
 ];
 

@@ -29,7 +29,7 @@ export const RO_FAULT_MATRIX: RoFaultSymptom[] = [
     problemTitle: "Metallic Taste, Odor, or High Output TDS",
     likelyCause:
       "Saturated coconut-shell carbon media, depleted 80 GPD membrane, or drifted MTDS blending valve during tanker water mix.",
-    estimateRange: "₹549 – ₹1,499",
+    estimateRange: "₹549 – ₹3,499",
     repairTime: "45–60 min",
     recommendedAction: "Digital TDS calibration & filter stage swap",
     showInEstimator: true,
@@ -53,7 +53,7 @@ export const RO_FAULT_MATRIX: RoFaultSymptom[] = [
     problemTitle: "No Power, Dead LED, or Continuous UV Beep",
     likelyCause:
       "Surge-damaged 24V/2.5A SMPS power adapter from building voltage spikes, tripped UV ballast choke, or faulty float micro-switch.",
-    estimateRange: "₹299 – ₹748",
+    estimateRange: "₹299 – ₹1,548",
     repairTime: "30–45 min",
     recommendedAction: "14-point electrical & SMPS adapter test",
     showInEstimator: true,
@@ -65,7 +65,7 @@ export const RO_FAULT_MATRIX: RoFaultSymptom[] = [
     problemTitle: "Overdue Annual Filter & Membrane Overhaul",
     likelyCause:
       "Completed 8–12 months of Mumbai municipal or blended tanker filtration; inline sediment, carbon, and membrane media are exhausted.",
-    estimateRange: "₹1,499 (₹2,999/yr AMC)",
+    estimateRange: "₹3,499 (₹4,999/yr AMC)",
     repairTime: "60 min",
     recommendedAction: "QR-sealed sediment, carbon & membrane overhaul",
     showInEstimator: true,

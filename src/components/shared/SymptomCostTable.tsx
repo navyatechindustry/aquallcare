@@ -30,8 +30,8 @@ export function SymptomCostTable({
         <p className="text-sm sm:text-base leading-relaxed text-[#1E293B]">
           Standard RO water purifier repair in Mumbai costs ₹299 for a 14-point
           inspection, ₹399 for external pre-filter flushing, ₹499 for shifting or
-          installation, ₹1,499 for complete sediment, carbon, and 80 GPD membrane
-          replacement, and ₹2,999/year for comprehensive AMC—every visit verified
+          installation, ₹3,499 for complete sediment, carbon, and 80 GPD membrane
+          replacement, and ₹4,999/year for comprehensive AMC—every visit verified
           with calibrated digital TDS meter checks.
         </p>
         <div className="pt-1">

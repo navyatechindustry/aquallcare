@@ -34,7 +34,7 @@ export const BUSINESS = {
       "Sunday",
     ],
   },
-  priceRange: "₹299 - ₹2999",
+  priceRange: "₹299 - ₹4999",
   dispatchCore: "60 Min Urgent Dispatch",
   dispatchAverage: "90 Min Average Doorstep Arrival",
   coverageNote:

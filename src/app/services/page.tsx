@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title:
     "Mumbai RO Service Packages & Rate Card | ₹299 Checkup | Aqua All Care",
   description:
-    "Book certified Mumbai RO repair, pre-filter flush (₹399), RO installation (₹499), complete filter change (₹1,499), or ₹2,999/yr AMC. Filter & sort transparent rates.",
+    "Book certified Mumbai RO repair, pre-filter flush (₹399), RO installation (₹499), complete filter change (₹3,499), or ₹4,999/yr AMC. Filter & sort transparent rates.",
   alternates: {
     canonical: "/services",
   },

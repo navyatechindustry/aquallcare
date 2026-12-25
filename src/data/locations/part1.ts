@@ -89,7 +89,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
       {
         question: "What is the cost of a complete annual filter change in Dadar?",
         answer:
-          "A complete inline sediment, pre-carbon, post-carbon, and serialized 80 GPD RO membrane overhaul costs ₹1,499 at your doorstep in Dadar, including carbon flushing and TDS testing. We also offer a ₹2,999 Annual Maintenance Contract covering four quarterly visits and unlimited breakdown callouts.",
+          "A complete inline sediment, pre-carbon, post-carbon, and serialized 80 GPD RO membrane overhaul costs ₹3,499 at your doorstep in Dadar, including carbon flushing and TDS testing. We also offer a ₹4,999 Annual Maintenance Contract covering 3 scheduled visits/year (1 visit every 4 months) and unlimited breakdown callouts.",
       },
     ],
     neighborSlugs: [
@@ -156,7 +156,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
       {
         author: "Prachi Patkar",
         microLocation: "Lalbaug, Parel",
-        serviceDone: "₹1,499 Complete Filter + Membrane Overhaul",
+        serviceDone: "₹3,499 Complete Filter + Membrane Overhaul",
         quote:
           "I scanned the QR stickers on the membrane and inline kit right in front of the technician. Drinking water TDS dropped from 380 ppm tanker mix to 76 ppm.",
       },
@@ -165,7 +165,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
         microLocation: "Near KEM Hospital, Parel",
         serviceDone: "Annual Comprehensive AMC Enrollment",
         quote:
-          "Prompt 50-minute arrival and zero hidden extras. Their quarterly service reminders keep our clinic and home units trouble-free.",
+          "Prompt 50-minute arrival and zero hidden extras. Their 4-month scheduled service reminders keep our clinic and home units trouble-free.",
       },
     ],
     faqs: [
@@ -328,7 +328,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     ],
     serviceCoverageHeading: "White-Glove Doorstep RO Care for Prabhadevi Residences",
     serviceCoverageText:
-      "Our Prabhadevi service specialists protect stone countertops with clean waterproof drop-cloths, inspect under-sink and wall-mounted purifiers without clutter, and give you a full itemized diagnostic quote before unsealing any filter cartridge. Whether you need a ₹299 diagnostic checkup, a 100 GPD pump upgrade for top-floor pressure drops, or a comprehensive ₹2,999/yr AMC, every visit ends with side-by-side digital TDS validation.",
+      "Our Prabhadevi service specialists protect stone countertops with clean waterproof drop-cloths, inspect under-sink and wall-mounted purifiers without clutter, and give you a full itemized diagnostic quote before unsealing any filter cartridge. Whether you need a ₹299 diagnostic checkup, a 100 GPD pump upgrade for top-floor pressure drops, or a comprehensive ₹4,999/yr AMC, every visit ends with side-by-side digital TDS validation.",
     commonLocalIssues: [
       "Salt-air moisture oxidation on 24V SMPS jacks and UV controller PCBs near Worli Sea-Face",
       "Under-sink RO leakages from worn 1/4-inch compression elbows behind modular cabinets",
@@ -376,7 +376,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
       {
         question: "Do you sell genuine TDS meters and replacement filters separately in Prabhadevi?",
         answer:
-          "Yes. You can order calibrated digital TDS meters (₹399), serialized 80 GPD membranes (₹1,199), pre-filter housings (₹499), or 4-stage filter kits (₹1,450) directly at aquaallcare.in/shop with optional ₹299 doorstep Mumbai technician fitting and TDS verification.",
+          "Yes. You can order calibrated digital TDS meters (₹399), serialized 80 GPD membranes (₹1,999), pre-filter housings (₹499), or 4-stage filter kits (₹2,350) directly at aquaallcare.in/shop with optional ₹299 doorstep Mumbai technician fitting and TDS verification.",
       },
     ],
     neighborSlugs: [
@@ -517,7 +517,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
     ],
     serviceCoverageHeading: "Rapid Doorstep RO Service & AMC Plans for Wadala Societies",
     serviceCoverageText:
-      "We service hundreds of flats across Bhakti Park, New Cuffe Parade, Dostis, and Wadala West every quarter. From ₹399 pre-filter bowl cleanups to ₹1,499 complete filter changes and ₹2,999/yr comprehensive AMCs, every technician arrives with sealed stock in hand so your repair finishes in one visit.",
+      "We service hundreds of flats across Bhakti Park, New Cuffe Parade, Dostis, and Wadala West every quarter. From ₹399 pre-filter bowl cleanups to ₹3,499 complete filter changes and ₹4,999/yr comprehensive AMCs, every technician arrives with sealed stock in hand so your repair finishes in one visit.",
     commonLocalIssues: [
       "High-TDS scaling on 80 GPD membranes in Wadala East summer tanker cycles",
       "Choked external pre-filters following quarterly township sump chlorination",
@@ -553,7 +553,7 @@ export const LOCATIONS_PART_1: LocationProfile[] = [
       {
         question: "Can we buy spare pre-filter spun cartridges and install them ourselves in Wadala?",
         answer:
-          "Yes. You can order our Universal 10\" Pre-Filter Housing + 2 Spun Cartridges (₹499), 4-Stage Filter Kit (₹1,450), or Calibrated TDS Meter directly from aquaallcare.in/shop for same-day Wadala delivery, or add ₹299 for doorstep technician installation and tank flushing.",
+          "Yes. You can order our Universal 10\" Pre-Filter Housing + 2 Spun Cartridges (₹499), 4-Stage Filter Kit (₹2,350), or Calibrated TDS Meter directly from aquaallcare.in/shop for same-day Wadala delivery, or add ₹299 for doorstep technician installation and tank flushing.",
       },
       {
         question: "Which brands do you repair in Wadala societies?",

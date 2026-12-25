@@ -60,7 +60,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
         symptom: "Slow storage tank fill despite pump running",
         likelyCause: "Choked 10\" spun pre-filter or scaled 80 GPD RO membrane",
         typicalFix: "Pre-filter housing flush + sediment/membrane swap",
-        estimatedCost: "₹399 flush or ₹1,499 full filter change",
+        estimatedCost: "₹399 flush or ₹3,499 full filter change",
       },
       {
         symptom: "Reject drain water flows even when tank is full",
@@ -72,7 +72,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
         symptom: "Purified water TDS climbs above 150 ppm",
         likelyCause: "TDS controller bypass screw loose or membrane O-ring rupture",
         typicalFix: "Digital TDS meter recalibration & membrane seal check",
-        estimatedCost: "₹299 inspection / ₹1,199 80 GPD membrane",
+        estimatedCost: "₹299 inspection / ₹1,999 80 GPD membrane",
       },
     ],
     compatibleProductSlugs: [
@@ -120,13 +120,13 @@ export const BRAND_PROFILES: BrandProfile[] = [
         symptom: "Red/amber blinking power LED and zero water dispense",
         likelyCause: "24V SMPS voltage dip, low-pressure switch trip, or choked pre-filter",
         typicalFix: "SMPS load check, LPS testing, and external pre-filter flush",
-        estimatedCost: "₹299 inspection / ₹449 SMPS if faulty",
+        estimatedCost: "₹299 inspection / ₹1,249 SMPS if faulty",
       },
       {
         symptom: "Metallic or bitter taste after purification",
         likelyCause: "Exhausted activated carbon block or depleted post-carbon cartridge",
         typicalFix: "Inline carbon flush & fresh coconut-shell post-carbon swap",
-        estimatedCost: "₹1,450–₹1,499 full cartridge service",
+        estimatedCost: "₹2,350–₹3,499 full cartridge service",
       },
       {
         symptom: "Water leaking underneath wall-mounted cabinet",
@@ -161,7 +161,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
       {
         question: "What does a complete Aquaguard compatible filter change cost?",
         answer:
-          "A complete inline sediment, pre-carbon, post-carbon, and serialized 80 GPD RO membrane overhaul for compatible Aquaguard models costs ₹1,499 at your doorstep. This covers full carbon flushing, push-fit joint check, storage tank sanitization, and before-and-after handheld digital TDS meter verification prior to billing.",
+          "A complete inline sediment, pre-carbon, post-carbon, and serialized 80 GPD RO membrane overhaul for compatible Aquaguard models costs ₹3,499 at your doorstep. This covers full carbon flushing, push-fit joint check, storage tank sanitization, and before-and-after handheld digital TDS meter verification prior to billing.",
       },
     ],
   },
@@ -186,13 +186,13 @@ export const BRAND_PROFILES: BrandProfile[] = [
         symptom: "Purifier locks out with flashing filter indicator",
         likelyCause: "End-of-cycle filter cartridge saturation or flow-sensor scale",
         typicalFix: "Multi-stage filter replacement & flow-sensor flush",
-        estimatedCost: "₹1,450–₹1,499 full cartridge service",
+        estimatedCost: "₹2,350–₹3,499 full cartridge service",
       },
       {
         symptom: "Reject water recovery feels excessive or tank fills slowly",
         likelyCause: "Fouled RO membrane or clogged 450/550 cc flow restrictor",
         typicalFix: "80 GPD membrane & matched flow restrictor swap",
-        estimatedCost: "₹1,199 membrane + ₹299 fitting",
+        estimatedCost: "₹1,999 membrane + ₹299 fitting",
       },
       {
         symptom: "Tap dispenser dripping when cabinet is full",
@@ -230,7 +230,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
     brandName: "Livpure",
     title: "Livpure RO Repair & Maintenance in Mumbai | 60–90 Min | Aqua All Care",
     metaDescription:
-      "Independent Livpure Pep Pro, Glo, Touch & Envy RO repair in Mumbai. ₹299 diagnostics, QR-verified membranes, pump replacement & ₹2,999 AMC plans.",
+      "Independent Livpure Pep Pro, Glo, Touch & Envy RO repair in Mumbai. ₹299 diagnostics, QR-verified membranes, pump replacement & ₹4,999 AMC plans.",
     h1: "Livpure RO Water Purifier Repair & Service in Mumbai",
     heroSummary:
       "Independent multi-brand repair and scheduled maintenance for Livpure Pep Pro+, Glo, Touch, Bolt, and Envy purifiers across Mumbai. We fix weak pump pressure, solenoid drain leaks, SMPS failures, and clogged sediment stages within 60–90 minutes.",
@@ -246,7 +246,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
         symptom: "Livpure unit has no power lights on wall socket",
         likelyCause: "Failed 24V / 2.5A SMPS power adapter or loose DC connector",
         typicalFix: "Multimeter load test & surge-protected SMPS swap",
-        estimatedCost: "₹449 SMPS + ₹299 service",
+        estimatedCost: "₹1,249 SMPS + ₹299 service",
       },
       {
         symptom: "Continuous drain stream even with power plug switched off",
@@ -279,9 +279,9 @@ export const BRAND_PROFILES: BrandProfile[] = [
           "Non-stop drain discharge when the storage tank is full is typically caused by a clogged or stuck 24V solenoid valve (SV) diaphragm or a malfunctioning auto-shutoff float microswitch. Our Mumbai technician diagnoses the leak and fits a heavy-duty ₹349 SV on the first visit.",
       },
       {
-        question: "Is Livpure covered under your ₹2,999 Annual Maintenance Contract?",
+        question: "Is Livpure covered under your ₹4,999 Annual Maintenance Contract?",
         answer:
-          "Yes. Any domestic Livpure RO+UV+UF model can enroll in our ₹2,999/year Comprehensive AMC, which covers four scheduled quarterly preventive visits, unlimited emergency breakdown support with zero visiting charges, and all serialized sediment, carbon, and membrane filter changes for 365 days.",
+          "Yes. Any domestic Livpure RO+UV+UF model can enroll in our ₹4,999/year Comprehensive AMC, which covers 3 scheduled visits/year (1 visit every 4 months), unlimited emergency breakdown support with zero visiting charges, and all serialized sediment, carbon, and membrane filter changes for 365 days.",
       },
     ],
   },
