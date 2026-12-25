@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { BUSINESS, PRIORITY_LOCALITIES } from "@/data/business";
 import { FEATURED_PRODUCTS } from "@/data/products";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
@@ -20,6 +19,7 @@ import {
   GRID_LIFT_WRAPPER_CLASSES,
 } from "@/lib/styles";
 import { HeroActions } from "@/components/home/HeroActions";
+import { HeroImageSlider } from "@/components/home/HeroImageSlider";
 import { ServiceCatalogClient } from "@/components/services/ServiceCatalogClient";
 import { CoreTracksGrid } from "@/components/home/CoreTracksGrid";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -94,27 +94,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#DCDAC8] bg-white">
-                <Image
-                  src="/images/hero-ro-technician.jpg"
-                  alt="Aqua All Care technician calibrating drinking water TDS with a handheld digital meter beside a wall-mounted RO water purifier in Mumbai"
-                  width={1200}
-                  height={900}
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="w-full h-auto object-cover"
-                />
-                <div className="border-t border-[#DCDAC8] bg-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#304B8E]">
-                    Pre- &amp; Post-Service Digital TDS Verification
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#83D7EA]/25 px-2.5 py-0.5 font-semibold text-[#304B8E]">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Mumbai Field Standard
-                  </span>
-                </div>
-              </div>
+              <HeroImageSlider />
             </div>
           </div>
         </div>
